@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>假罚单的原理 · 网络安全</title>
+<meta name="description" content="骗子要你的银行卡信息，你不会主动给，他就造一个你会相信的场景，等你自己填进去。这叫「钓鱼」，用短信钓叫 smishing。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@900&family=Space+Mono:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="yuanli.css">
+</head>
+<body>
+<svg class="grain" width="100%" height="100%" aria-hidden="true"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.3  0 0 0 0 0.28  0 0 0 0 0.25  0 0 0 0.55 0"/></filter><rect width="100%" height="100%" filter="url(#g)"/></svg>
+<div class="wrap">
+<header class="mono"><a href="../index.html">← CYBER SECURITY</a><span>原理</span></header>
+<div class="n mono">01 · PHISHING</div>
+<h1>假罚单</h1>
+<p class="gist">骗子要你的银行卡信息，你不会主动给，他就造一个你会相信的场景，等你自己填进去。这叫「钓鱼」，用短信钓叫 smishing。</p>
+<h2>原理</h2>
+<div class="item"><b>发件人可以伪造</b><p>短信上显示的发件人名字，比如「PagoPA」，是发送方自己填的，运营商不核实。所以骗子的短信可能和真的通知出现在同一个对话框里。</p></div><div class="item"><b>网址只差几个字母</b><p>真的是 pagopa.gov.it，假的可能是 pagopa-multe.com、pag0pa.it。手机屏幕小，网址显示不全，很难看出来。</p></div><div class="item"><b>网页可以整页复制</b><p>logo、颜色、排版都能和官网一模一样，光看页面判断不了真假。</p></div><div class="item"><b>制造紧迫感</b><p>「24 小时内支付」「否则加收」让你着急；金额小，让你觉得不值得花时间去查。</p></div><div class="item"><b>验证码就是授权</b><p>你在假网站填了卡号，骗子马上拿去真网站付款。银行发给你的验证码你再填进假网站，等于亲手批准了这笔付款。</p></div><div class="item"><b>意大利的正式罚单怎么来</b><p>用挂号信、PEC，或者数字通知平台 SEND 送达，在 IO App 里也能看到，不会只发一条带链接的短信让你付款。</p></div>
+<h2>依据</h2>
+<ul class="refs"><li>CERT-AGID《2025 年度报告》：2025 年意大利冒用 PagoPA、以假交通罚单为诱饵的钓鱼行动共 328 起。 <a href="https://www.agid.gov.it/sites/agid/files/2026-02/Report%20CERT-AGID%202025.pdf" target="_blank" rel="noopener">来源 ↗</a></li><li>AgID：PagoPA 主题钓鱼行动警示 <a href="https://www.agid.gov.it/it/notizie/campagna-di-phishing-tema-pagopa" target="_blank" rel="noopener">来源 ↗</a></li><li>Sky TG24：米兰 ATM、罗马 Atac 假「刷卡失败」短信 <a href="https://tg24.sky.it/cronaca/2026/05/25/truffa-rischio-multa-atac-atm" target="_blank" rel="noopener">来源 ↗</a></li></ul>
+<p class="note">可疑短信可以转给 CERT-AGID：malware@cert-agid.gov.it</p>
+<nav class="pn mono"><a href="../index.html">← 返回首页</a><a href="fingerprint.html">指纹被偷 →</a></nav>
+</div>
+</body>
+</html>

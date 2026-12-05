@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>网页监视的原理 · 网络安全</title>
+<meta name="description" content="同一家广告公司的代码装在成千上万个网站上，能认出在每个网站上的都是你，把你看过的东西拼成一份画像。删掉 Cookie，还有「浏览器指纹」。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@900&family=Space+Mono:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="yuanli.css">
+</head>
+<body>
+<svg class="grain" width="100%" height="100%" aria-hidden="true"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.3  0 0 0 0 0.28  0 0 0 0 0.25  0 0 0 0.55 0"/></filter><rect width="100%" height="100%" filter="url(#g)"/></svg>
+<div class="wrap">
+<header class="mono"><a href="../index.html">← CYBER SECURITY</a><span>原理</span></header>
+<div class="n mono">04 · TRACKING</div>
+<h1>网页监视</h1>
+<p class="gist">同一家广告公司的代码装在成千上万个网站上，能认出在每个网站上的都是你，把你看过的东西拼成一份画像。删掉 Cookie，还有「浏览器指纹」。</p>
+<h2>原理</h2>
+<div class="item"><b>Cookie 是一张小纸条</b><p>网站存在你浏览器里的小文件，上面写着一个编号。你下次再来，网站就知道「12345 号又来了」。本来是用来记住登录状态和购物车的。</p></div><div class="item"><b>第三方追踪</b><p>一个网页里还嵌着广告公司、分析公司的代码。你在 A 网站看鞋，在 B 网站看机票，在 C 网站查病，同一家公司都认得你，于是拼出「你是谁、喜欢什么、可能住哪、可能有什么病」，用来推广告，也会卖给数据公司。</p></div><div class="item"><b>浏览器指纹</b><p>手机型号、屏幕尺寸、系统版本、语言、时区、装了哪些字体，每一项单独看很多人一样，组合起来几乎只有你一个。删 Cookie 也没用。</p></div><div class="item"><b>App 权限</b><p>手电筒 App 要定位和通讯录，就是在收集和功能无关的数据。</p></div>
+<h2>依据</h2>
+<ul class="refs"><li>Englehardt &amp; Narayanan（普林斯顿大学），CCS 2016：扫描排名前一百万的网站，发现多种以前没人测到过的浏览器指纹追踪手法，以及网站之间互换追踪数据的「Cookie 同步」。 <a href="https://www.cs.princeton.edu/~arvindn/publications/OpenWPM_1_million_site_tracking_measurement.pdf" target="_blank" rel="noopener">来源 ↗</a></li><li>Eckersley（美国电子前哨基金会 EFF），2010：Panopticlick 研究，测出绝大多数浏览器的指纹都是独一无二的。 <a href="https://coveryourtracks.eff.org/" target="_blank" rel="noopener">来源 ↗</a></li></ul>
+
+<nav class="pn mono"><a href="voice.html">← 声音被偷</a><a href="deepfake.html">AI 换脸 →</a></nav>
+</div>
+</body>
+</html>

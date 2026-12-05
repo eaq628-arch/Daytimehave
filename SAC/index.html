@@ -43,6 +43,12 @@
   section.block{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);border-top:2px solid var(--blue);padding:40px 0 88px}
   .block .n{font-size:13px;font-weight:700;color:var(--pink)}
   .block h3{font-family:'Noto Serif SC',serif;font-weight:900;font-size:clamp(40px,5vw,60px);line-height:1.05;margin:8px 0 18px}
+
+  .block h3 a{text-decoration:none;display:inline-block;position:relative}
+  .block h3 a .go{display:block;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.12em;color:var(--pink);margin-top:8px}
+  .block h3 a:hover{color:var(--pink)}
+  .peek{position:absolute;left:0;top:calc(100% + 10px);width:min(340px,80vw);background:var(--paper);border:2px solid var(--blue);padding:14px 16px;font-family:'Noto Sans SC',sans-serif;font-size:14px;font-weight:400;line-height:1.7;letter-spacing:0;color:var(--blue);opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s,transform .15s;z-index:5;box-shadow:6px 6px 0 var(--pink)}
+  @media (hover:hover){.block h3 a:hover .peek,.block h3 a:focus-visible .peek{opacity:1;visibility:visible;transform:none}}
   .block .lead{font-size:17px;font-weight:700}
   .anim{margin-top:24px;aspect-ratio:3/4;max-width:360px;border:2px dashed var(--blue);display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;padding:16px}
   .block h4{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.12em;color:var(--pink);margin:28px 0 8px}
@@ -119,112 +125,82 @@
   <section class="block" id="s1">
     <div>
       <div class="n mono">01 · PHISHING</div>
-      <h3>假罚单</h3>
-      <p class="lead">「您有一笔交通罚款未缴，逾期将加收滞纳金，点击链接处理。」</p>
+      <h3><a href="yuanli/phishing.html">假罚单<span class="go">看原理 →</span><span class="peek">骗子造一个你会相信的场景，等你自己把银行卡信息填进去。这叫「钓鱼」。</span></a></h3>
+      <p class="lead">「Avviso: risulta una multa non pagata. Paga entro 24 ore per evitare la maggiorazione.」<br>（您有一笔罚款未缴，24 小时内支付以免加收。）</p>
       <div class="anim mono">动画位<br>fake-fine.html</div>
     </div>
     <div>
       <h4>怎么发生</h4>
-      <p>骗子群发短信或邮件，冒充交警、税务局、停车场或快递公司，说你欠了一笔小钱。链接点开是一个和官网长得一模一样的假网站，让你填银行卡号、有效期和验证码。钱不多，所以很多人懒得核实就付了，卡里的钱随后被刷走。</p>
-      <h4>原理</h4>
-      <p>这叫「钓鱼」：用假身份把你引到假网站，让你自己把信息交出去。短信的发件人名称可以伪造，假网站的网址通常只和真的差一两个字母，比如多一个横杠，或者把 o 换成 0。制造「马上逾期」的紧迫感，是为了让你来不及多想。</p>
+      <p>短信或邮件冒充 PagoPA、Polizia Locale 或交警，说你有一张没交的交通罚单，附一个链接。点开是和官网几乎一样的假页面，先让你填车牌号和税号（codice fiscale），再让你填银行卡付款。米兰 ATM、罗马 Atac 也出现过假短信，说你刷卡乘车没扣成功，要补钱。</p>
       <h4>怎么防</h4>
-      <ul>
-        <li>正规机构基本不会用短信发付款链接催缴。</li>
-        <li>不点短信里的链接，自己打开官方 App 或手动输入官网地址去查。</li>
-        <li>付款页面要求填短信验证码时停一下：验证码就是在授权付款。</li>
-      </ul>
+      <ul><li>意大利正式的罚单用挂号信、PEC 或数字通知平台 SEND 送达，在 IO App 里也能看到。</li><li>不点短信里的链接，自己打开 IO App 或市政府官网查。</li><li>可疑短信转给 CERT-AGID：malware@cert-agid.gov.it。</li></ul>
     </div>
   </section>
 
   <section class="block" id="s2">
     <div>
       <div class="n mono">02 · BIOMETRICS</div>
-      <h3>指纹被偷</h3>
+      <h3><a href="yuanli/fingerprint.html">指纹被偷<span class="go">看原理 →</span><span class="peek">指纹识别只比对纹路上的特征点，拍到够清楚的手指就能做出假指纹。</span></a></h3>
       <p class="lead">密码泄露了可以改，指纹泄露了，一辈子都改不了。</p>
       <div class="anim mono">动画位<br>fingerprint-theft.html</div>
     </div>
     <div>
       <h4>怎么发生</h4>
-      <p>指纹会从几个地方漏出去：近距离、高清、手指正对镜头的照片，比如比「耶」的自拍；存了指纹数据的公司或机构被黑客入侵；在来路不明的门锁、打卡机、App 上录过指纹。</p>
-      <h4>原理</h4>
-      <p>指纹识别比对的是纹路的分叉点和断点。只要拿到足够清晰的图像，就能还原出纹路，做成硅胶指模，骗过一部分指纹锁。2014 年德国的黑客组织「混沌计算机俱乐部」就演示过：只用公开活动上拍的照片，复原出了一位德国部长的指纹。</p>
+      <p>近距离的高清照片、比「耶」的自拍、被黑的数据库、来路不明的指纹锁，都可能把你的指纹漏出去。研究人员已经演示过只用照片复原出指纹。</p>
       <h4>怎么防</h4>
-      <ul>
-        <li>拍照时别让指腹正对镜头、离得太近，发图前可以把手指部分模糊掉。</li>
-        <li>重要账户别只靠指纹，同时设置密码或其他验证。</li>
-        <li>不在不认识的设备和小程序上录指纹。</li>
-      </ul>
+      <ul><li>拍照时指腹别正对镜头，发图前把手指模糊掉。</li><li>重要账户别只靠指纹，同时设置密码。</li><li>不在不认识的设备上录指纹。</li></ul>
     </div>
   </section>
 
   <section class="block" id="s3">
     <div>
       <div class="n mono">03 · VOICE CLONE</div>
-      <h3>声音被偷</h3>
-      <p class="lead">「妈，我出事了，快转钱给我。」电话里的声音真的是我，说话的人不是。</p>
+      <h3><a href="yuanli/voice.html">声音被偷<span class="go">看原理 →</span><span class="peek">AI 早就学会了人怎么说话，几秒你的录音只是告诉它「换成你的嗓子」。</span></a></h3>
+      <p class="lead">「妈，我出事了，快转钱给我。」电话里的声音是我，说话的人不是。</p>
       <div class="anim mono">动画位<br>voice-scam.html</div>
     </div>
     <div>
       <h4>怎么发生</h4>
-      <p>骗子从你发的视频、语音消息，或者一通打过来只为让你说几句话的骚扰电话里，录下你的声音。然后用 AI 克隆出一个和你一样的声音，打给你的家人朋友，说你出了车祸、被扣留、急需用钱。</p>
-      <h4>原理</h4>
-      <p>AI 语音克隆会学习一个人的音色、语速和口音，现在只要几秒到几十秒的清晰录音，就能生成任意一句话。声音加上着急的情绪，接电话的人很难当场分辨真假。克隆的声音也可能被用来骗过用声纹验证身份的系统。</p>
+      <p>骗子从你公开的视频、语音消息、骚扰电话里录下你的声音，用 AI 克隆出来，再打给你的家人，说你出了事、急需用钱。</p>
       <h4>怎么防</h4>
-      <ul>
-        <li>和家人约一个只有你们知道的暗号，急事先对暗号。</li>
-        <li>接到急着要钱的电话，先挂断，再自己打回给本人确认。</li>
-        <li>少在公开平台发长段的清晰人声。</li>
-      </ul>
+      <ul><li>家人之间约一个只有你们知道的暗号。</li><li>接到要钱的电话先挂断，再打回本人确认。</li><li>少公开发长段的清晰人声。</li></ul>
     </div>
   </section>
 
   <section class="block" id="s4">
     <div>
       <div class="n mono">04 · TRACKING</div>
-      <h3>网页监视</h3>
-      <p class="lead">你只是逛了一下网页，它记下了你看了什么、停了多久、从哪来、用的什么手机。</p>
+      <h3><a href="yuanli/tracking.html">网页监视<span class="go">看原理 →</span><span class="peek">同一家广告公司的代码装在成千上万个网站上，把你在每个网站看过的东西拼成一份画像。</span></a></h3>
+      <p class="lead">你只是逛了一下网页，它记下了你看了什么、停了多久、用的什么手机。</p>
       <div class="anim mono">动画位<br>spider-eye.html</div>
     </div>
     <div>
       <h4>怎么发生</h4>
-      <p>打开网页时弹出的「接受所有 Cookie」，点了就等于同意被追踪。很多网站还藏着看不见的追踪代码，把你的行为发给广告公司。免费 App 会要一些和功能无关的权限，比如手电筒 App 要定位和通讯录。</p>
-      <h4>原理</h4>
-      <p>Cookie 是网站存在你浏览器里的小文件，用来认出「又是你」。同一家广告公司的代码装在成千上万个网站上，就能把你在不同网站的行为拼起来，画出你的喜好、住址范围甚至健康状况。就算清掉 Cookie，网站还能用你的屏幕尺寸、字体、系统版本等组合认出你，这叫「浏览器指纹」。这些画像会被用来推广告，也会被转卖。</p>
+      <p>点了「接受所有 Cookie」，就等于同意被追踪。网页里还藏着看不见的追踪代码，把你的行为发给广告公司；免费 App 会要和功能无关的权限，比如手电筒 App 要定位和通讯录。</p>
       <h4>怎么防</h4>
-      <ul>
-        <li>Cookie 弹窗选「只接受必要」或「拒绝」。</li>
-        <li>定期检查手机 App 的权限，用不到的定位、麦克风、通讯录都关掉。</li>
-        <li>用带防追踪功能的浏览器，公共 Wi-Fi 下不登录重要账户。</li>
-      </ul>
+      <ul><li>Cookie 弹窗选「只接受必要的」或「拒绝」。</li><li>关掉 App 用不到的定位、麦克风、通讯录权限。</li><li>用带防追踪功能的浏览器，公共 Wi-Fi 下不登录重要账户。</li></ul>
     </div>
   </section>
 
   <section class="block" id="s5">
     <div>
       <div class="n mono">05 · DEEPFAKE</div>
-      <h3>AI 换脸</h3>
+      <h3><a href="yuanli/deepfake.html">AI 换脸<span class="go">看原理 →</span><span class="peek">用大量照片训练 AI 学会一张脸，再把它实时贴到骗子脸上，配上克隆的声音。</span></a></h3>
       <p class="lead">视频那头是你认识的脸、熟悉的声音，但那不是他本人。</p>
       <div class="anim mono">动画位<br>ai-faceswap-chick.html</div>
     </div>
     <div>
       <h4>怎么发生</h4>
-      <p>骗子拿到某人公开的照片和视频，用 AI 把骗子自己的脸实时换成那个人的脸，再配上克隆的声音，打视频电话冒充朋友、老板或明星借钱、要转账。2024 年，香港一家跨国公司的员工参加了一场视频会议，会上的「财务总监」和几位「同事」全是 AI 换脸，他按指示转出了约 2 亿港元。</p>
-      <h4>原理</h4>
-      <p>深度伪造（Deepfake）用大量照片训练 AI，让它学会一张脸在不同角度和表情下的样子，再把这张脸贴到另一个人的动作上。公开的照片和视频越多，换出来越像。早期的换脸在侧脸、遮挡和光线变化时容易露馅，现在的技术已经越来越难看出来。</p>
+      <p>骗子用 AI 把自己的脸实时换成你认识的人，配上克隆的声音，打视频电话要你转账。2024 年，奥雅纳（Arup）香港办公室的一名员工，在一场全员都是 AI 假人的视频会议后，转出了约 2 亿港元。</p>
       <h4>怎么防</h4>
-      <ul>
-        <li>视频里一提到钱，就换个渠道，比如直接打电话给本人核实。</li>
-        <li>可以让对方转头、用手在脸前挥一下，画面出现扭曲就要警惕，但没有扭曲也不代表是真人。</li>
-        <li>少公开发正脸的高清照片和视频。</li>
-      </ul>
+      <ul><li>视频里一谈钱，就换个渠道直接联系本人核实。</li><li>可以让对方转头、用手在脸前挥一下，但没破绽也不代表是真人。</li><li>少公开发正脸的高清照片和视频。</li></ul>
     </div>
   </section>
 
-  <div class="end">
+  <div class="end" id="end">
     <h3>记住三件事</h3>
     <ol>
-      <li><span>01</span>链接不点，自己去官网查</li>
+      <li><span>01</span>链接不点，自己去官方 App 查</li>
       <li><span>02</span>急着要钱，挂断再回拨</li>
       <li><span>03</span>脸、声音、指纹，少往外露</li>
     </ol>
