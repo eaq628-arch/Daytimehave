@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>网络安全 · Cyber Security</title>
-<meta name="description" content="网络安全介绍">
+<title>网络安全 · 你身上有什么能被偷</title>
+<meta name="description" content="罚单骗局、指纹、声纹、网页监视、AI换脸：五种被偷走信息的方式">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@900&family=Space+Mono:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
@@ -16,41 +16,57 @@
     --blue:#0078BF;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--paper);color:var(--blue);font-family:'Noto Sans SC',sans-serif;line-height:1.7;overflow-x:hidden}
+  body{background:var(--paper);color:var(--blue);font-family:'Noto Sans SC',sans-serif;line-height:1.75;overflow-x:hidden}
   a{color:var(--blue)}
   .mono{font-family:'Space Mono',monospace;letter-spacing:.12em}
   .grain{position:fixed;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.5;z-index:10}
   .wrap{max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
 
-  header{display:flex;justify-content:space-between;align-items:center;padding:28px 0;font-size:12px}
-  nav{display:flex;gap:28px;flex-wrap:wrap}
+  header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:28px 0;font-size:12px}
+  nav{display:flex;gap:24px;flex-wrap:wrap}
   nav a{text-decoration:none}
   nav a:hover{color:var(--pink)}
 
-  .hero{position:relative;overflow:hidden;min-height:min(88vh,820px);display:flex;flex-direction:column;justify-content:flex-start;padding-top:clamp(24px,6vh,64px)}
+  .hero{position:relative;overflow:hidden;min-height:min(88vh,820px);display:flex;flex-direction:column;padding-top:clamp(24px,6vh,64px)}
   .lock{position:absolute;right:0;top:2%;width:min(48vw,540px);height:auto;z-index:0}
   .lock g{mix-blend-mode:multiply}
   h1{position:relative;z-index:1;font-family:'Noto Serif SC',serif;font-weight:900;font-size:clamp(96px,19vw,240px);line-height:.92;letter-spacing:-.04em;mix-blend-mode:multiply}
-  .sub{position:relative;z-index:1;margin-top:28px;max-width:280px;font-size:16px}
+  .sub{position:relative;z-index:1;margin-top:28px;max-width:340px;font-size:17px}
 
-  .points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);border-top:2px solid var(--blue);padding:24px 0 72px;position:relative;z-index:1;background:var(--paper)}
-  .points .n{font-size:13px;font-weight:700;color:var(--pink)}
-  .points h2{font-size:22px;margin:6px 0 8px}
-  .points p{font-size:14px}
+  .index{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,2vw,28px);border-top:2px solid var(--blue);padding:22px 0 72px;position:relative;z-index:1;background:var(--paper)}
+  .index a{text-decoration:none;display:block}
+  .index a:hover h2{color:var(--pink)}
+  .index .n{font-size:13px;font-weight:700;color:var(--pink)}
+  .index h2{font-size:19px;margin:4px 0 6px}
+  .index p{font-size:13px}
 
-  section.block{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,4vw,64px);border-top:2px solid var(--blue);padding:40px 0 80px}
-  section.block .n{font-size:13px;font-weight:700;color:var(--pink)}
-  section.block h3{font-family:'Noto Serif SC',serif;font-weight:900;font-size:clamp(36px,5vw,56px);line-height:1.05;margin-top:8px}
-  section.block p{font-size:16px;max-width:620px}
-  section.block p+p{margin-top:14px}
+  section.block{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);border-top:2px solid var(--blue);padding:40px 0 88px}
+  .block .n{font-size:13px;font-weight:700;color:var(--pink)}
+  .block h3{font-family:'Noto Serif SC',serif;font-weight:900;font-size:clamp(40px,5vw,60px);line-height:1.05;margin:8px 0 18px}
+  .block .lead{font-size:17px;font-weight:700}
+  .anim{margin-top:24px;aspect-ratio:3/4;max-width:360px;border:2px dashed var(--blue);display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;padding:16px}
+  .block h4{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.12em;color:var(--pink);margin:28px 0 8px}
+  .block h4:first-child{margin-top:0}
+  .block p{font-size:16px;max-width:620px}
+  .block ul{padding-left:1.2em;font-size:16px;max-width:620px}
+  .block li+li{margin-top:6px}
+
+  .end{border-top:2px solid var(--blue);padding:48px 0 96px}
+  .end h3{font-family:'Noto Serif SC',serif;font-weight:900;font-size:clamp(40px,6vw,72px);line-height:1.1}
+  .end ol{list-style:none;margin-top:32px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+  .end li{font-size:18px;font-weight:700}
+  .end li span{display:block;font-family:'Space Mono',monospace;font-size:13px;color:var(--pink)}
 
   footer{display:flex;justify-content:space-between;border-top:2px solid var(--blue);padding:20px 0 36px;font-size:11px}
 
+  @media (max-width:900px){
+    .index{grid-template-columns:repeat(2,minmax(0,1fr))}
+    section.block{grid-template-columns:minmax(0,1fr)}
+    .end ol{grid-template-columns:minmax(0,1fr)}
+  }
   @media (max-width:720px){
     .lock{position:relative;right:auto;top:auto;width:100%;margin:-40px 0 -20px}
-    .points{grid-template-columns:minmax(0,1fr)}
-    section.block{grid-template-columns:minmax(0,1fr)}
-    nav{gap:16px}
+    nav{gap:14px}
   }
 </style>
 </head>
@@ -68,6 +84,8 @@
       <a href="#s1">01</a>
       <a href="#s2">02</a>
       <a href="#s3">03</a>
+      <a href="#s4">04</a>
+      <a href="#s5">05</a>
     </nav>
     <span>VOL.01</span>
   </header>
@@ -87,29 +105,130 @@
       <circle cx="458" cy="668" r="34" fill="none" style="stroke:var(--blue)" stroke-width="5"/>
     </svg>
     <h1>网络<br>安全</h1>
-    <p class="sub">副标题写在这里，一到两行就够</p>
+    <p class="sub">你的钱、指纹、声音、浏览记录和脸，都能被偷走。下面是五种正在发生的方式。</p>
   </div>
 
-  <div class="points">
-    <div><div class="n mono">01</div><h2>要点一</h2><p>一句说明文字</p></div>
-    <div><div class="n mono">02</div><h2>要点二</h2><p>一句说明文字</p></div>
-    <div><div class="n mono">03</div><h2>要点三</h2><p>一句说明文字</p></div>
-  </div>
+  <ol class="index">
+    <li><a href="#s1"><div class="n mono">01</div><h2>假罚单</h2><p>一条短信骗走银行卡</p></a></li>
+    <li><a href="#s2"><div class="n mono">02</div><h2>指纹被偷</h2><p>一张照片就够</p></a></li>
+    <li><a href="#s3"><div class="n mono">03</div><h2>声音被偷</h2><p>几秒录音克隆你</p></a></li>
+    <li><a href="#s4"><div class="n mono">04</div><h2>网页监视</h2><p>你看什么都被记下</p></a></li>
+    <li><a href="#s5"><div class="n mono">05</div><h2>AI 换脸</h2><p>视频里的人不是本人</p></a></li>
+  </ol>
 
   <section class="block" id="s1">
-    <div><div class="n mono">01</div><h3>要点一</h3></div>
-    <div><p>正文写在这里。</p></div>
+    <div>
+      <div class="n mono">01 · PHISHING</div>
+      <h3>假罚单</h3>
+      <p class="lead">「您有一笔交通罚款未缴，逾期将加收滞纳金，点击链接处理。」</p>
+      <div class="anim mono">动画位<br>fake-fine.html</div>
+    </div>
+    <div>
+      <h4>怎么发生</h4>
+      <p>骗子群发短信或邮件，冒充交警、税务局、停车场或快递公司，说你欠了一笔小钱。链接点开是一个和官网长得一模一样的假网站，让你填银行卡号、有效期和验证码。钱不多，所以很多人懒得核实就付了，卡里的钱随后被刷走。</p>
+      <h4>原理</h4>
+      <p>这叫「钓鱼」：用假身份把你引到假网站，让你自己把信息交出去。短信的发件人名称可以伪造，假网站的网址通常只和真的差一两个字母，比如多一个横杠，或者把 o 换成 0。制造「马上逾期」的紧迫感，是为了让你来不及多想。</p>
+      <h4>怎么防</h4>
+      <ul>
+        <li>正规机构基本不会用短信发付款链接催缴。</li>
+        <li>不点短信里的链接，自己打开官方 App 或手动输入官网地址去查。</li>
+        <li>付款页面要求填短信验证码时停一下：验证码就是在授权付款。</li>
+      </ul>
+    </div>
   </section>
 
   <section class="block" id="s2">
-    <div><div class="n mono">02</div><h3>要点二</h3></div>
-    <div><p>正文写在这里。</p></div>
+    <div>
+      <div class="n mono">02 · BIOMETRICS</div>
+      <h3>指纹被偷</h3>
+      <p class="lead">密码泄露了可以改，指纹泄露了，一辈子都改不了。</p>
+      <div class="anim mono">动画位<br>fingerprint-theft.html</div>
+    </div>
+    <div>
+      <h4>怎么发生</h4>
+      <p>指纹会从几个地方漏出去：近距离、高清、手指正对镜头的照片，比如比「耶」的自拍；存了指纹数据的公司或机构被黑客入侵；在来路不明的门锁、打卡机、App 上录过指纹。</p>
+      <h4>原理</h4>
+      <p>指纹识别比对的是纹路的分叉点和断点。只要拿到足够清晰的图像，就能还原出纹路，做成硅胶指模，骗过一部分指纹锁。2014 年德国的黑客组织「混沌计算机俱乐部」就演示过：只用公开活动上拍的照片，复原出了一位德国部长的指纹。</p>
+      <h4>怎么防</h4>
+      <ul>
+        <li>拍照时别让指腹正对镜头、离得太近，发图前可以把手指部分模糊掉。</li>
+        <li>重要账户别只靠指纹，同时设置密码或其他验证。</li>
+        <li>不在不认识的设备和小程序上录指纹。</li>
+      </ul>
+    </div>
   </section>
 
   <section class="block" id="s3">
-    <div><div class="n mono">03</div><h3>要点三</h3></div>
-    <div><p>正文写在这里。</p></div>
+    <div>
+      <div class="n mono">03 · VOICE CLONE</div>
+      <h3>声音被偷</h3>
+      <p class="lead">「妈，我出事了，快转钱给我。」电话里的声音真的是我，说话的人不是。</p>
+      <div class="anim mono">动画位<br>voice-scam.html</div>
+    </div>
+    <div>
+      <h4>怎么发生</h4>
+      <p>骗子从你发的视频、语音消息，或者一通打过来只为让你说几句话的骚扰电话里，录下你的声音。然后用 AI 克隆出一个和你一样的声音，打给你的家人朋友，说你出了车祸、被扣留、急需用钱。</p>
+      <h4>原理</h4>
+      <p>AI 语音克隆会学习一个人的音色、语速和口音，现在只要几秒到几十秒的清晰录音，就能生成任意一句话。声音加上着急的情绪，接电话的人很难当场分辨真假。克隆的声音也可能被用来骗过用声纹验证身份的系统。</p>
+      <h4>怎么防</h4>
+      <ul>
+        <li>和家人约一个只有你们知道的暗号，急事先对暗号。</li>
+        <li>接到急着要钱的电话，先挂断，再自己打回给本人确认。</li>
+        <li>少在公开平台发长段的清晰人声。</li>
+      </ul>
+    </div>
   </section>
+
+  <section class="block" id="s4">
+    <div>
+      <div class="n mono">04 · TRACKING</div>
+      <h3>网页监视</h3>
+      <p class="lead">你只是逛了一下网页，它记下了你看了什么、停了多久、从哪来、用的什么手机。</p>
+      <div class="anim mono">动画位<br>spider-eye.html</div>
+    </div>
+    <div>
+      <h4>怎么发生</h4>
+      <p>打开网页时弹出的「接受所有 Cookie」，点了就等于同意被追踪。很多网站还藏着看不见的追踪代码，把你的行为发给广告公司。免费 App 会要一些和功能无关的权限，比如手电筒 App 要定位和通讯录。</p>
+      <h4>原理</h4>
+      <p>Cookie 是网站存在你浏览器里的小文件，用来认出「又是你」。同一家广告公司的代码装在成千上万个网站上，就能把你在不同网站的行为拼起来，画出你的喜好、住址范围甚至健康状况。就算清掉 Cookie，网站还能用你的屏幕尺寸、字体、系统版本等组合认出你，这叫「浏览器指纹」。这些画像会被用来推广告，也会被转卖。</p>
+      <h4>怎么防</h4>
+      <ul>
+        <li>Cookie 弹窗选「只接受必要」或「拒绝」。</li>
+        <li>定期检查手机 App 的权限，用不到的定位、麦克风、通讯录都关掉。</li>
+        <li>用带防追踪功能的浏览器，公共 Wi-Fi 下不登录重要账户。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="s5">
+    <div>
+      <div class="n mono">05 · DEEPFAKE</div>
+      <h3>AI 换脸</h3>
+      <p class="lead">视频那头是你认识的脸、熟悉的声音，但那不是他本人。</p>
+      <div class="anim mono">动画位<br>ai-faceswap-chick.html</div>
+    </div>
+    <div>
+      <h4>怎么发生</h4>
+      <p>骗子拿到某人公开的照片和视频，用 AI 把骗子自己的脸实时换成那个人的脸，再配上克隆的声音，打视频电话冒充朋友、老板或明星借钱、要转账。2024 年，香港一家跨国公司的员工参加了一场视频会议，会上的「财务总监」和几位「同事」全是 AI 换脸，他按指示转出了约 2 亿港元。</p>
+      <h4>原理</h4>
+      <p>深度伪造（Deepfake）用大量照片训练 AI，让它学会一张脸在不同角度和表情下的样子，再把这张脸贴到另一个人的动作上。公开的照片和视频越多，换出来越像。早期的换脸在侧脸、遮挡和光线变化时容易露馅，现在的技术已经越来越难看出来。</p>
+      <h4>怎么防</h4>
+      <ul>
+        <li>视频里一提到钱，就换个渠道，比如直接打电话给本人核实。</li>
+        <li>可以让对方转头、用手在脸前挥一下，画面出现扭曲就要警惕，但没有扭曲也不代表是真人。</li>
+        <li>少公开发正脸的高清照片和视频。</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="end">
+    <h3>记住三件事</h3>
+    <ol>
+      <li><span>01</span>链接不点，自己去官网查</li>
+      <li><span>02</span>急着要钱，挂断再回拨</li>
+      <li><span>03</span>脸、声音、指纹，少往外露</li>
+    </ol>
+  </div>
 
   <footer class="mono">
     <span>CYBER SECURITY</span>
