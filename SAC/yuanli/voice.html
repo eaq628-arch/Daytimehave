@@ -1,26 +1,27 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>声音被偷的原理 · 网络安全</title>
-<meta name="description" content="AI 早就学会了人类说话的通用规律，只差「换成谁的嗓子」。给它几秒你的录音，它就能用你的声音说任何话。">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@900&family=Space+Mono:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="yuanli.css">
-</head>
-<body>
-<svg class="grain" width="100%" height="100%" aria-hidden="true"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.3  0 0 0 0 0.28  0 0 0 0 0.25  0 0 0 0.55 0"/></filter><rect width="100%" height="100%" filter="url(#g)"/></svg>
-<div class="wrap">
-<header class="mono"><a href="../index.html">← CYBER SECURITY</a><span>原理</span></header>
-<div class="n mono">03 · VOICE CLONE</div>
-<h1>声音被偷</h1>
-<p class="gist">AI 早就学会了人类说话的通用规律，只差「换成谁的嗓子」。给它几秒你的录音，它就能用你的声音说任何话。</p>
-<h2>原理</h2>
-<div class="item"><b>先学会「人怎么说话」</b><p>用几万小时、成千上万人的录音训练 AI，让它掌握说话的一般规律。</p></div><div class="item"><b>再学「你哪里不一样」</b><p>几秒钟你的声音，只是让它知道你的音色、音高、语速和口音。</p></div><div class="item"><b>素材从哪来</b><p>你发的视频、语音消息；骚扰电话打过来，你说一句「喂？谁啊？」就够了。</p></div><div class="item"><b>为什么会信</b><p>电话音质本来就差，能盖住瑕疵；骗子让声音带着哭腔、很着急，听的人一慌就不去想真假。克隆的声音也可能骗过用声纹验证身份的系统。</p></div>
-<h2>依据</h2>
-<ul class="refs"><li>微软 2023 年论文 VALL-E：只用一段 3 秒的录音，就能合成出那个人的声音。 <a href="https://arxiv.org/abs/2301.02111" target="_blank" rel="noopener">来源 ↗</a></li><li>McAfee 2023 年调查：7 国 7,054 人中，四分之一遇到过或身边有人遇到过 AI 声音诈骗，遭遇者中 77% 损失了钱；McAfee 自测 3 秒录音可克隆出 85% 相似的声音。 <a href="https://www.mcafee.com/blogs/privacy-identity-protection/artificial-imposters-cybercriminals-turn-to-ai-voice-cloning-for-a-new-breed-of-scam/" target="_blank" rel="noopener">来源 ↗</a></li></ul>
-
-<nav class="pn mono"><a href="fingerprint.html">← 指纹被偷</a><a href="tracking.html">网页监视 →</a></nav>
-</div>
-</body>
-</html>
+  <html lang="zh-CN">
+  <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>声音被偷的原理 · 网络安全</title>
+  <meta name="description" content="AI 早就学会了人类说话的通用规律，只差「换成谁的嗓子」。给它几秒你的录音，它就能用你的声音说任何话。">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@900&family=Space+Mono:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="yuanli.css">
+  </head>
+  <body>
+  <svg class="grain" width="100%" height="100%" aria-hidden="true"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.3  0 0 0 0 0.28  0 0 0 0 0.25  0 0 0 0.55 0"/></filter><rect width="100%" height="100%" filter="url(#g)"/></svg>
+  <div class="wrap">
+  <header class="mono"><a href="../index.html">← CYBER SECURITY</a><span class="lang"><b>中文</b> / <a href="../it/yuanli/voice.html" hreflang="it">IT</a></span></header>
+  <div class="n mono">03 · VOICE CLONE</div>
+  <h1>声音被偷</h1>
+  <p class="gist">AI 早就学会了人类说话的通用规律，只差「换成谁的嗓子」。给它几秒你的录音，它就能用你的声音说任何话。</p>
+  <h2>原理</h2>
+  <div class="item"><b>先学会「人怎么说话」</b><p>用几万小时、成千上万人的录音训练 AI，让它掌握说话的一般规律。</p></div><div class="item"><b>再学「你哪里不一样」</b><p>几秒钟你的声音，只是让它知道你的音色、音高、语速和口音。</p></div><div class="item"><b>素材从哪来</b><p>你发的视频、语音消息；骚扰电话打过来，你说一句「喂？谁啊？」就够了。</p></div><div class="item"><b>为什么会信</b><p>电话音质本来就差，能盖住瑕疵；骗子让声音带着哭腔、很着急，听的人一慌就不去想真假。克隆的声音也可能骗过用声纹验证身份的系统。</p></div>
+  <h2>依据</h2>
+  <ul class="refs"><li>微软 2023 年论文 VALL-E：只用一段 3 秒的录音，就能合成出那个人的声音。 <a href="https://arxiv.org/abs/2301.02111" target="_blank" rel="noopener">来源 ↗</a></li><li>McAfee 2023 年调查：7 国 7,054 人中，四分之一遇到过或身边有人遇到过 AI 声音诈骗，遭遇者中 77% 损失了钱；McAfee 自测 3 秒录音可克隆出 85% 相似的声音。 <a href="https://www.mcafee.com/blogs/privacy-identity-protection/artificial-imposters-cybercriminals-turn-to-ai-voice-cloning-for-a-new-breed-of-scam/" target="_blank" rel="noopener">来源 ↗</a></li></ul>
+  
+  <nav class="pn mono"><a href="fingerprint.html">← 指纹被偷</a><a href="tracking.html">网页监视 →</a></nav>
+  </div>
+  </body>
+  </html>
+  

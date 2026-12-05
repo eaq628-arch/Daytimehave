@@ -26,6 +26,7 @@
   nav{display:flex;gap:24px;flex-wrap:wrap}
   nav a{text-decoration:none}
   nav a:hover{color:var(--pink)}
+  .lang a{text-decoration:none}.lang a:hover{color:var(--pink)}
 
   .hero{position:relative;overflow:hidden;min-height:min(88vh,820px);display:flex;flex-direction:column;padding-top:clamp(24px,6vh,64px)}
   .lock{position:absolute;right:0;top:2%;width:min(48vw,540px);height:auto;z-index:0}
@@ -77,7 +78,8 @@
   }
   @media (max-width:720px){
     .lock{position:relative;right:auto;top:auto;width:100%;margin:-40px 0 -20px}
-    nav{gap:14px}
+    header nav{display:none}
+    header span{white-space:nowrap}
   }
 </style>
 </head>
@@ -98,7 +100,7 @@
       <a href="#s4">04</a>
       <a href="#s5">05</a>
     </nav>
-    <span>VOL.01</span>
+    <span class="lang"><b>中文</b> / <a href="it/" hreflang="it">IT</a></span>
   </header>
 
   <div class="hero">

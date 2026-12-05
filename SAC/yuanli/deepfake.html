@@ -1,26 +1,27 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI 换脸的原理 · 网络安全</title>
-<meta name="description" content="用一个人大量的照片和视频训练 AI，让它学会这张脸在各种角度下的样子，再把这张脸实时贴到骗子脸上，配上克隆的声音。">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@900&family=Space+Mono:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="yuanli.css">
-</head>
-<body>
-<svg class="grain" width="100%" height="100%" aria-hidden="true"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.3  0 0 0 0 0.28  0 0 0 0 0.25  0 0 0 0.55 0"/></filter><rect width="100%" height="100%" filter="url(#g)"/></svg>
-<div class="wrap">
-<header class="mono"><a href="../index.html">← CYBER SECURITY</a><span>原理</span></header>
-<div class="n mono">05 · DEEPFAKE</div>
-<h1>AI 换脸</h1>
-<p class="gist">用一个人大量的照片和视频训练 AI，让它学会这张脸在各种角度下的样子，再把这张脸实时贴到骗子脸上，配上克隆的声音。</p>
-<h2>原理</h2>
-<div class="item"><b>怎么换</b><p>骗子对着摄像头说话、做表情，AI 实时把他的脸替换成另一个人的脸，表情和嘴型跟着骗子动。</p></div><div class="item"><b>为什么名人、老板容易被冒充</b><p>他们公开的照片和视频多，AI 的素材多，换出来就像。</p></div><div class="item"><b>为什么会穿帮</b><p>AI 见过的角度有限。侧脸、低头、手挡在脸前、光线突然变化，它没学过，画面就会扭曲。但技术越来越好，没扭曲也不代表是真人。</p></div><div class="item"><b>Arup 案为什么成功</b><p>骗子先发邮件铺垫，再开多人会议。一个人看着可能奇怪，满屏都是熟悉的同事，疑心就被打消了。</p></div>
-<h2>依据</h2>
-<ul class="refs"><li>2024 年，英国工程公司奥雅纳（Arup）香港办公室员工先收到冒充英国财务总监的邮件，随后在一场全员都是假人的多人视频会议后转出约 2 亿港元。 <a href="https://scmp.com/news/hong-kong/law-and-crime/article/3263151/uk-multinational-arup-confirmed-victim-hk200-million-deepfake-scam-used-digital-version-cfo-dupe" target="_blank" rel="noopener">来源 ↗</a></li><li>Nightingale &amp; Farid，PNAS 2022：AI 生成的人脸照片普通人已分不出真假，且被评为比真人照片可信 7.7%（研究对象是静态照片，不是实时视频）。 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8872790" target="_blank" rel="noopener">来源 ↗</a></li></ul>
-
-<nav class="pn mono"><a href="tracking.html">← 网页监视</a><a href="../index.html#end">记住三件事 →</a></nav>
-</div>
-</body>
-</html>
+  <html lang="zh-CN">
+  <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 换脸的原理 · 网络安全</title>
+  <meta name="description" content="用一个人大量的照片和视频训练 AI，让它学会这张脸在各种角度下的样子，再把这张脸实时贴到骗子脸上，配上克隆的声音。">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@900&family=Space+Mono:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="yuanli.css">
+  </head>
+  <body>
+  <svg class="grain" width="100%" height="100%" aria-hidden="true"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.3  0 0 0 0 0.28  0 0 0 0 0.25  0 0 0 0.55 0"/></filter><rect width="100%" height="100%" filter="url(#g)"/></svg>
+  <div class="wrap">
+  <header class="mono"><a href="../index.html">← CYBER SECURITY</a><span class="lang"><b>中文</b> / <a href="../it/yuanli/deepfake.html" hreflang="it">IT</a></span></header>
+  <div class="n mono">05 · DEEPFAKE</div>
+  <h1>AI 换脸</h1>
+  <p class="gist">用一个人大量的照片和视频训练 AI，让它学会这张脸在各种角度下的样子，再把这张脸实时贴到骗子脸上，配上克隆的声音。</p>
+  <h2>原理</h2>
+  <div class="item"><b>怎么换</b><p>骗子对着摄像头说话、做表情，AI 实时把他的脸替换成另一个人的脸，表情和嘴型跟着骗子动。</p></div><div class="item"><b>为什么名人、老板容易被冒充</b><p>他们公开的照片和视频多，AI 的素材多，换出来就像。</p></div><div class="item"><b>为什么会穿帮</b><p>AI 见过的角度有限。侧脸、低头、手挡在脸前、光线突然变化，它没学过，画面就会扭曲。但技术越来越好，没扭曲也不代表是真人。</p></div><div class="item"><b>Arup 案为什么成功</b><p>骗子先发邮件铺垫，再开多人会议。一个人看着可能奇怪，满屏都是熟悉的同事，疑心就被打消了。</p></div>
+  <h2>依据</h2>
+  <ul class="refs"><li>2024 年，英国工程公司奥雅纳（Arup）香港办公室员工先收到冒充英国财务总监的邮件，随后在一场全员都是假人的多人视频会议后转出约 2 亿港元。 <a href="https://scmp.com/news/hong-kong/law-and-crime/article/3263151/uk-multinational-arup-confirmed-victim-hk200-million-deepfake-scam-used-digital-version-cfo-dupe" target="_blank" rel="noopener">来源 ↗</a></li><li>Nightingale &amp; Farid，PNAS 2022：AI 生成的人脸照片普通人已分不出真假，且被评为比真人照片可信 7.7%（研究对象是静态照片，不是实时视频）。 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8872790" target="_blank" rel="noopener">来源 ↗</a></li></ul>
+  
+  <nav class="pn mono"><a href="tracking.html">← 网页监视</a><a href="../index.html#end">记住三件事 →</a></nav>
+  </div>
+  </body>
+  </html>
+  

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sicurezza informatica · Cosa ti possono rubare</title>
+<meta name="description" content="Finte multe, impronte, voce, tracciamento online e deepfake: cinque modi in cui ti rubano i dati">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@900&family=Space+Mono:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  /* 两种印刷色：改这里整站一起变 */
+  :root{
+    --paper:#F3EEE3;
+    --pink:#FF48B0;
+    --blue:#0078BF;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--paper);color:var(--blue);font-family:'Noto Sans SC',sans-serif;line-height:1.75;overflow-x:hidden}
+  a{color:var(--blue)}
+  .mono{font-family:'Space Mono',monospace;letter-spacing:.12em}
+  .grain{position:fixed;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.5;z-index:10}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+
+  header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:28px 0;font-size:12px}
+  nav{display:flex;gap:24px;flex-wrap:wrap}
+  nav a{text-decoration:none}
+  nav a:hover{color:var(--pink)}
+  .lang a{text-decoration:none}.lang a:hover{color:var(--pink)}
+
+  .hero{position:relative;overflow:hidden;min-height:min(88vh,820px);display:flex;flex-direction:column;padding-top:clamp(24px,6vh,64px)}
+  .lock{position:absolute;right:0;top:2%;width:min(48vw,540px);height:auto;z-index:0}
+  .lock g{mix-blend-mode:multiply}
+  h1{font-size:clamp(56px,10vw,128px)!important;position:relative;z-index:1;font-family:'Noto Serif SC',serif;font-weight:900;font-size:clamp(96px,19vw,240px);line-height:.92;letter-spacing:-.04em;mix-blend-mode:multiply}
+  .sub{position:relative;z-index:1;margin-top:28px;max-width:340px;font-size:17px}
+
+  .index{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,2vw,28px);border-top:2px solid var(--blue);padding:22px 0 72px;position:relative;z-index:1;background:var(--paper)}
+  .index a{text-decoration:none;display:block}
+  .index a:hover h2{color:var(--pink)}
+  .index .n{font-size:13px;font-weight:700;color:var(--pink)}
+  .index h2{font-size:19px;margin:4px 0 6px}
+  .index p{font-size:13px}
+
+  section.block{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:'anim head' 'anim body';grid-template-rows:auto 1fr;column-gap:clamp(24px,5vw,80px);border-top:2px solid var(--blue);padding:40px 0 88px}
+  section.block.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:'head anim' 'body anim'}
+  .block .head{grid-area:head}.block .body{grid-area:body;padding-top:20px}.block .media{grid-area:anim;align-self:start}
+  .block .n{font-size:13px;font-weight:700;color:var(--pink)}
+  .block h3{font-family:'Noto Serif SC',serif;font-weight:900;font-size:clamp(40px,5vw,60px);line-height:1.05;margin:8px 0 18px}
+
+  .block h3 a{text-decoration:none;display:inline-block;position:relative}
+  .block h3 a .go{display:block;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.12em;color:var(--pink);margin-top:8px}
+  .block h3 a:hover{color:var(--pink)}
+  .peek{position:absolute;left:0;top:calc(100% + 10px);width:min(340px,80vw);background:var(--paper);border:2px solid var(--blue);padding:14px 16px;font-family:'Noto Sans SC',sans-serif;font-size:14px;font-weight:400;line-height:1.7;letter-spacing:0;color:var(--blue);opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s,transform .15s;z-index:5;box-shadow:6px 6px 0 var(--pink)}
+  @media (hover:hover){.block h3 a:hover .peek,.block h3 a:focus-visible .peek{opacity:1;visibility:visible;transform:none}}
+  .block .lead{font-size:17px;font-weight:700}
+  .anim{width:100%;max-width:400px;margin:0 auto;background:#15131c;border:2px solid var(--blue);box-shadow:8px 8px 0 var(--pink);overflow:hidden}
+  .block.flip .anim{box-shadow:-8px 8px 0 var(--pink)}
+  .anim iframe{display:block;width:100%;height:100%;border:0}
+  .block h4{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.12em;color:var(--pink);margin:28px 0 8px}
+  .block h4:first-child{margin-top:0}
+  .block p{font-size:16px;max-width:620px}
+  .block ul{padding-left:1.2em;font-size:16px;max-width:620px}
+  .block li+li{margin-top:6px}
+
+  .end{border-top:2px solid var(--blue);padding:48px 0 96px}
+  .end h3{font-family:'Noto Serif SC',serif;font-weight:900;font-size:clamp(40px,6vw,72px);line-height:1.1}
+  .end ol{list-style:none;margin-top:32px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+  .end li{font-size:18px;font-weight:700}
+  .end li span{display:block;font-family:'Space Mono',monospace;font-size:13px;color:var(--pink)}
+
+  footer{display:flex;justify-content:space-between;border-top:2px solid var(--blue);padding:20px 0 36px;font-size:11px}
+
+  @media (max-width:900px){
+    .index{grid-template-columns:repeat(2,minmax(0,1fr))}
+    section.block,section.block.flip{grid-template-columns:minmax(0,1fr);grid-template-areas:'head' 'anim' 'body'}
+    .block .media{margin:8px 0 28px}
+    .end ol{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (max-width:720px){
+    .lock{position:relative;right:auto;top:auto;width:100%;margin:-40px 0 -20px}
+    header nav{display:none}
+    header span{white-space:nowrap}
+  }
+</style>
+</head>
+<body>
+
+<svg class="grain" width="100%" height="100%" aria-hidden="true">
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.3  0 0 0 0 0.28  0 0 0 0 0.25  0 0 0 0.55 0"/></filter>
+  <rect width="100%" height="100%" filter="url(#grain)"/>
+</svg>
+
+<div class="wrap">
+  <header class="mono">
+    <span>CYBER SECURITY</span>
+    <nav>
+      <a href="#s1">01</a>
+      <a href="#s2">02</a>
+      <a href="#s3">03</a>
+      <a href="#s4">04</a>
+      <a href="#s5">05</a>
+    </nav>
+    <span class="lang"><a href="../" hreflang="zh">中文</a> / <b>IT</b></span>
+  </header>
+
+  <div class="hero">
+    <svg class="lock" viewBox="200 200 500 720" aria-hidden="true">
+      <g fill="none">
+        <path d="M300 520 V380 a150 150 0 0 1 300 0 V520" style="stroke:var(--pink)" stroke-width="58"/>
+        <rect x="230" y="500" width="440" height="380" rx="18" style="fill:var(--pink)"/>
+      </g>
+      <g opacity="0.9" fill="none">
+        <path d="M312 532 V392 a150 150 0 0 1 300 0 V532" style="stroke:var(--blue)" stroke-width="6"/>
+        <rect x="242" y="512" width="440" height="380" rx="18" style="stroke:var(--blue)" stroke-width="6"/>
+      </g>
+      <circle cx="450" cy="660" r="34" style="fill:var(--paper)"/>
+      <rect x="436" y="680" width="28" height="80" style="fill:var(--paper)"/>
+      <circle cx="458" cy="668" r="34" fill="none" style="stroke:var(--blue)" stroke-width="5"/>
+    </svg>
+    <h1>Sicurezza<br>informatica</h1>
+    <p class="sub">Soldi, impronte digitali, voce, cronologia di navigazione e volto: tutto può essere rubato. Ecco cinque modi in cui succede già.</p>
+  </div>
+
+  <ol class="index">
+    <li><a href="#s1"><div class="n mono">01</div><h2>Finta multa</h2><p>Un SMS che ti svuota la carta</p></a></li>
+    <li><a href="#s2"><div class="n mono">02</div><h2>Impronte rubate</h2><p>Basta una foto</p></a></li>
+    <li><a href="#s3"><div class="n mono">03</div><h2>Voce rubata</h2><p>Pochi secondi per clonarti</p></a></li>
+    <li><a href="#s4"><div class="n mono">04</div><h2>Sorvegliati online</h2><p>Tutto ciò che guardi viene registrato</p></a></li>
+    <li><a href="#s5"><div class="n mono">05</div><h2>Deepfake</h2><p>Chi vedi in video non è lui</p></a></li>
+  </ol>
+
+  <section class="block" id="s1">
+    <div class="head">
+      <div class="n mono">01 · PHISHING</div>
+      <h3><a href="yuanli/phishing.html">Finta multa<span class="go">Scopri il meccanismo →</span><span class="peek">Il truffatore costruisce una situazione credibile e aspetta che sia tu a inserire i dati della carta. Si chiama phishing.</span></a></h3>
+      <p class="lead">«Avviso: risulta una multa non pagata. Paga entro 24 ore per evitare la maggiorazione.»</p>
+    </div>
+    <div class="media"><div class="anim" style="aspect-ratio:380/866"><iframe src="../anim/fake-fine.html" title="Animazione: finta multa" loading="lazy" scrolling="no"></iframe></div></div>
+    <div class="body">
+      <h4>Come succede</h4>
+      <p>Un SMS o un'email si spaccia per PagoPA, la Polizia Locale o i vigili e dice che hai una multa non pagata, con un link. Si apre una pagina quasi identica a quella ufficiale, che chiede prima targa e codice fiscale e poi i dati della carta. A Milano e a Roma sono girati anche falsi SMS di ATM e Atac su presunti pagamenti del biglietto non riusciti.</p>
+      <h4>Come difendersi</h4>
+      <ul><li>Le multe vere arrivano per raccomandata, PEC o tramite la piattaforma SEND, visibile anche nell'app IO.</li><li>Non aprire i link negli SMS: controlla da solo nell'app IO o sul sito del Comune.</li><li>Inoltra gli SMS sospetti al CERT-AGID: malware@cert-agid.gov.it.</li></ul>
+    </div>
+  </section>
+
+  <section class="block flip" id="s2">
+    <div class="head">
+      <div class="n mono">02 · BIOMETRICS</div>
+      <h3><a href="yuanli/fingerprint.html">Impronte rubate<span class="go">Scopri il meccanismo →</span><span class="peek">Il sensore confronta solo alcuni punti delle creste: da una foto abbastanza nitida si può creare un'impronta falsa.</span></a></h3>
+      <p class="lead">Una password rubata si cambia. Un'impronta rubata resta compromessa per sempre.</p>
+    </div>
+    <div class="media"><div class="anim" style="aspect-ratio:380/460"><iframe src="../anim/fingerprint-theft.html" title="Animazione: impronte rubate" loading="lazy" scrolling="no"></iframe></div></div>
+    <div class="body">
+      <h4>Come succede</h4>
+      <p>Foto ravvicinate in alta risoluzione, selfie con il segno della pace, database violati, serrature a impronta di dubbia provenienza: sono tutte vie da cui le tue impronte possono uscire. I ricercatori hanno già dimostrato di poter ricostruire un'impronta da una foto.</p>
+      <h4>Come difendersi</h4>
+      <ul><li>Nelle foto non rivolgere i polpastrelli verso l'obiettivo; prima di pubblicare, sfoca le dita.</li><li>Per gli account importanti non affidarti solo all'impronta: aggiungi una password.</li><li>Non registrare l'impronta su dispositivi che non conosci.</li></ul>
+    </div>
+  </section>
+
+  <section class="block" id="s3">
+    <div class="head">
+      <div class="n mono">03 · VOICE CLONE</div>
+      <h3><a href="yuanli/voice.html">Voce rubata<span class="go">Scopri il meccanismo →</span><span class="peek">L'IA sa già come parlano gli esseri umani: pochi secondi della tua voce le dicono solo di chi è la voce.</span></a></h3>
+      <p class="lead">«Mamma, ho avuto un incidente, mandami subito dei soldi.» La voce è la mia, ma a parlare non sono io.</p>
+    </div>
+    <div class="media"><div class="anim" style="aspect-ratio:380/640"><iframe src="../anim/voice-scam.html" title="Animazione: voce rubata" loading="lazy" scrolling="no"></iframe></div></div>
+    <div class="body">
+      <h4>Come succede</h4>
+      <p>I truffatori registrano la tua voce da video pubblici, messaggi vocali o telefonate moleste, la clonano con l'IA e poi chiamano i tuoi familiari dicendo che sei nei guai e servono soldi subito.</p>
+      <h4>Come difendersi</h4>
+      <ul><li>Concorda con la famiglia una parola d'ordine che conoscete solo voi.</li><li>Se ti chiamano per chiedere soldi in fretta, riattacca e richiama tu la persona.</li><li>Evita di pubblicare lunghe registrazioni nitide della tua voce.</li></ul>
+    </div>
+  </section>
+
+  <section class="block flip" id="s4">
+    <div class="head">
+      <div class="n mono">04 · TRACKING</div>
+      <h3><a href="yuanli/tracking.html">Sorvegliati online<span class="go">Scopri il meccanismo →</span><span class="peek">Lo stesso codice pubblicitario è installato su migliaia di siti e mette insieme tutto ciò che guardi in un profilo.</span></a></h3>
+      <p class="lead">Hai solo dato un'occhiata a una pagina, e lei ha registrato cosa hai guardato, per quanto tempo e con quale telefono.</p>
+    </div>
+    <div class="media"><div class="anim" style="aspect-ratio:1/1"><iframe src="../anim/spider-eye.html" title="Animazione: sorvegliati online" loading="lazy" scrolling="no"></iframe></div></div>
+    <div class="body">
+      <h4>Come succede</h4>
+      <p>Cliccare «Accetta tutti i cookie» significa acconsentire a essere tracciati. Molte pagine nascondono anche codici invisibili che inviano il tuo comportamento alle aziende pubblicitarie; le app gratuite chiedono permessi che non c'entrano nulla, come una torcia che vuole posizione e rubrica.</p>
+      <h4>Come difendersi</h4>
+      <ul><li>Nel banner dei cookie scegli «Solo necessari» o «Rifiuta».</li><li>Togli i permessi di posizione, microfono e rubrica alle app che non ne hanno bisogno.</li><li>Usa un browser con protezione anti-tracciamento e non accedere ad account importanti su Wi-Fi pubblici.</li></ul>
+    </div>
+  </section>
+
+  <section class="block" id="s5">
+    <div class="head">
+      <div class="n mono">05 · DEEPFAKE</div>
+      <h3><a href="yuanli/deepfake.html">Deepfake<span class="go">Scopri il meccanismo →</span><span class="peek">Un'IA addestrata con molte foto impara un volto e lo applica in tempo reale su quello del truffatore, con una voce clonata.</span></a></h3>
+      <p class="lead">In video vedi un volto che conosci e senti una voce familiare, ma non è lui.</p>
+    </div>
+    <div class="media"><div class="anim" style="aspect-ratio:380/420"><iframe src="../anim/ai-faceswap-chick.html" title="Animazione: deepfake" loading="lazy" scrolling="no"></iframe></div></div>
+    <div class="body">
+      <h4>Come succede</h4>
+      <p>Con l'IA il truffatore sostituisce in tempo reale il proprio volto con quello di una persona che conosci, aggiunge una voce clonata e ti videochiama per chiederti un bonifico. Nel 2024 un dipendente dell'ufficio di Hong Kong di Arup ha trasferito circa 200 milioni di dollari di Hong Kong dopo una videoconferenza in cui tutti i partecipanti erano falsi creati con l'IA.</p>
+      <h4>Come difendersi</h4>
+      <ul><li>Se in videochiamata si parla di soldi, verifica con la persona attraverso un altro canale.</li><li>Puoi chiedere di girare la testa o di passarsi una mano davanti al viso, ma se non vedi difetti non significa che sia vero.</li><li>Pubblica meno foto e video del tuo volto in alta risoluzione.</li></ul>
+    </div>
+  </section>
+
+  <div class="end" id="end">
+    <h3>Ricorda tre cose</h3>
+    <ol>
+      <li><span>01</span>Non aprire i link: controlla nell'app ufficiale</li>
+      <li><span>02</span>Chiedono soldi in fretta? Riattacca e richiama</li>
+      <li><span>03</span>Volto, voce, impronte: mostrali il meno possibile</li>
+    </ol>
+  </div>
+
+  <footer class="mono">
+    <span>CYBER SECURITY</span>
+    <span>2026</span>
+  </footer>
+</div>
+
+</body>
+</html>
