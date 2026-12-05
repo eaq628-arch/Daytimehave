@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>蛛网眼睛</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#15131c}
+</style>
+</head>
+<body>
+<svg width="100%" style="max-width:480px" viewBox="0 0 380 380" role="img" aria-label="会动的蛛网眼睛">
+<style>
+.web{animation:rt 18s linear infinite;transform-origin:190px 190px}
+.eye{animation:bk 4s ease-in-out infinite;transform-origin:190px 190px}
+.iris{animation:lk 5s ease-in-out infinite}
+.pu{animation:pl 2.5s ease-in-out infinite;transform-origin:190px 190px}
+@keyframes rt{to{transform:rotate(360deg)}}
+@keyframes bk{0%,42%,50%,100%{transform:scaleY(1)}46%{transform:scaleY(.05)}}
+@keyframes lk{0%,15%,100%{transform:translate(0,0)}25%,40%{transform:translate(-28px,0)}55%,70%{transform:translate(28px,0)}80%,90%{transform:translate(0,-8px)}}
+@keyframes pl{50%{transform:scale(.65)}}
+</style>
+<g class="web" stroke="#cfcbdc" stroke-width="1.2" fill="none">
+<path d="M190 190L190 30M190 190L303 77M190 190L350 190M190 190L303 303M190 190L190 350M190 190L77 303M190 190L30 190M190 190L77 77"/>
+<path id="w" d="M190 80Q218 126 268 112Q254 162 300 190Q254 218 268 268Q218 254 190 300Q162 254 112 268Q126 218 80 190Q126 162 112 112Q162 126 190 80Z"/>
+<use href="#w" transform="translate(190 190) scale(1.23) translate(-190 -190)"/>
+<use href="#w" transform="translate(190 190) scale(1.43) translate(-190 -190)"/>
+</g>
+<g class="eye">
+<clipPath id="c"><path d="M105 190Q190 115 275 190Q190 265 105 190Z"/></clipPath>
+<path d="M105 190Q190 115 275 190Q190 265 105 190Z" fill="#f4efe6"/>
+<g clip-path="url(#c)"><g class="iris">
+<circle cx="190" cy="190" r="38" fill="#7a4fd0"/>
+<path d="M190 154V226M154 190H226M165 165L215 215M215 165L165 215" stroke="#b995ff" stroke-width="1.5"/>
+<circle class="pu" cx="190" cy="190" r="18" fill="#0d0b12"/>
+<circle cx="202" cy="176" r="7" fill="#fff"/>
+</g></g>
+<path d="M105 190Q190 115 275 190Q190 265 105 190Z" fill="none" stroke="#e8e4f0" stroke-width="4"/>
+<path d="M135 163L120 143M162 151L155 128M190 147V122M218 151L225 128M245 163L260 143" stroke="#e8e4f0" stroke-width="3" stroke-linecap="round"/>
+</g>
+</svg>
+</body>
+</html>
