@@ -81,6 +81,30 @@
     header nav{display:none}
     header span{white-space:nowrap}
   }
+
+  /* 排版细调 */
+  body{line-height:1.65}
+  html:lang(it) body{font-family:'Inter','Noto Sans SC',sans-serif;line-height:1.55;letter-spacing:-.005em}
+  .block .lead{line-height:1.45;margin-top:4px}
+  html:lang(it) .block .lead{line-height:1.35;letter-spacing:-.01em}
+  .block h3{margin:6px 0 14px}
+  .block h3 a .go{font-family:'Noto Sans SC',sans-serif;font-weight:700;font-size:13px;letter-spacing:.02em;margin-top:10px}
+  html:lang(it) .block h3 a .go{font-family:'Inter',sans-serif}
+  .block h4{font-family:'Noto Sans SC',sans-serif;font-weight:700;font-size:13px;letter-spacing:.04em;margin:26px 0 6px}
+  html:lang(it) .block h4{font-family:'Inter',sans-serif;text-transform:uppercase;font-size:12px;letter-spacing:.08em}
+  .block ul{padding-left:1.1em}
+  .block li+li{margin-top:8px}
+  .block li::marker{color:var(--pink)}
+  .block p,.block ul{color:#0A5C99}
+  .index h2{line-height:1.3}
+  @media (max-width:720px){
+    .index{gap:18px;padding:20px 0 40px}
+    section.block{padding:28px 0 56px}
+    .block .media{margin:4px 0 20px}
+    .block h3{font-size:44px}
+    .block .lead{font-size:16px}
+    .block p,.block ul{font-size:15.5px}
+  }
 </style>
 </head>
 <body>
