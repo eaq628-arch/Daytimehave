@@ -1,0 +1,15 @@
+.hero .lock{overflow:visible;cursor:default;-webkit-tap-highlight-color:transparent;transform-origin:50% 70%}
+.hero .lock .sh{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.hero .lock.open .sh{transform:translateY(-40px)}
+.hero .lock .chick{transform:translateY(160px);transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.hero .lock.open .chick{transform:none;transition-delay:.2s}
+.hero .lock.open .eyes{animation:chickblink 3.2s 1.2s infinite}
+@keyframes chickblink{0%,92%,100%{transform:none}95%{transform:translateY(-12px) scaleY(.1)}}
+.hero .lock .eyes{transform-box:fill-box;transform-origin:center}
+.hero .lock.shake{animation:lockshake .28s}
+@keyframes lockshake{25%{transform:rotate(-2.5deg)}75%{transform:rotate(2.5deg)}}
+.chick-say{position:absolute;z-index:3;max-width:min(260px,70vw);background:var(--paper);color:var(--blue);border:2px solid var(--blue);box-shadow:4px 4px 0 var(--pink);padding:10px 14px;font-weight:700;font-size:16px;line-height:1.35;opacity:0;transform:translateY(8px) scale(.9);transform-origin:100% 100%;transition:opacity .2s,transform .3s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+.chick-say::after{content:'';position:absolute;right:18px;bottom:-11px;width:16px;height:16px;background:var(--paper);border-right:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(45deg)}
+.chick-say.show{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.hero .lock .sh,.hero .lock .chick,.chick-say{transition:none}.hero .lock.shake,.hero .lock.open .eyes{animation:none}}
+.hero.egg{overflow:visible;clip-path:inset(-120px -50vw 0 -50vw)}
