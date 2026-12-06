@@ -1,4 +1,4 @@
-/* 彩蛋：连点首页的锁 5 下，锁打开，蹦出鸡块 */
+/* 首页的锁打开，蹦出鸡块；点锁可以收回去 */
 (function () {
   var lock = document.querySelector('.hero .lock'), hero = document.querySelector('.hero');
   if (!lock || !hero) return;
@@ -33,13 +33,10 @@
     bub.style.right = (h.right - (r.left + (430 - 200) * sx)) + 'px';
     bub.style.bottom = (h.bottom - (r.top + (360 - 200) * sy)) + 'px';
   }
-  var n = 0, t, open = false;
-  lock.addEventListener('click', function () {
-    clearTimeout(t); t = setTimeout(function () { n = 0; }, 1500);
-    if (open) { open = false; n = 0; lock.classList.remove('open'); hero.classList.remove('egg'); bub.classList.remove('show'); return; }
-    n++;
-    lock.classList.remove('shake'); void lock.getBoundingClientRect(); lock.classList.add('shake');
-    if (n >= 5) { n = 0; open = true; hero.classList.add('egg'); place(); lock.classList.add('open'); setTimeout(function () { bub.classList.add('show'); }, 450); }
-  });
+  var open = false;
+  function show() { open = true; hero.classList.add('egg'); place(); lock.classList.add('open'); setTimeout(function () { bub.classList.add('show'); }, 450); }
+  function hide() { open = false; lock.classList.remove('open'); hero.classList.remove('egg'); bub.classList.remove('show'); }
+  lock.addEventListener('click', function () { open ? hide() : show(); });
+  setTimeout(show, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 900);
   addEventListener('resize', function () { if (open) place(); });
 })();
