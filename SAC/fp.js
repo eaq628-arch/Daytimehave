@@ -156,8 +156,17 @@
           idEl.textContent = id;
           btn.textContent = T.again;
           btn.disabled = false;
+          btn.hidden = false;
         }
       }, delay);
     });
   });
+  btn.hidden = true;
+  var run = function () { if (!out.hidden || btn.disabled) return; btn.click(); };
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { io.disconnect(); setTimeout(run, 300); }
+    }, { threshold: 0.35 });
+    io.observe(box);
+  } else run();
 })();
