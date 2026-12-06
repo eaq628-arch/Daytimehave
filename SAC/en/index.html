@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber Security · What Can Be Stolen From You</title>
+<meta name="description" content="Fake fines, fingerprints, voice, online tracking and deepfakes: five ways your data gets stolen">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Serif+SC:wght@900&family=Space+Mono:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  /* 两种印刷色：改这里整站一起变 */
+  :root{
+    --paper:#F3EEE3;
+    --pink:#FF48B0;
+    --blue:#0078BF;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--paper);color:var(--blue);font-family:'Noto Sans SC',sans-serif;line-height:1.75;overflow-x:hidden}
+  a{color:var(--blue)}
+  .mono{font-family:'Space Mono',monospace;letter-spacing:.12em}
+  .grain{position:fixed;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.5;z-index:10}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+
+  header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:28px 0;font-size:12px}
+  nav{display:flex;gap:24px;flex-wrap:wrap}
+  nav a{text-decoration:none}
+  nav a:hover{color:var(--pink)}
+  .lang a{text-decoration:none}.lang a:hover{color:var(--pink)}
+
+  .hero{position:relative;overflow:hidden;min-height:min(88vh,820px);display:flex;flex-direction:column;padding-top:clamp(24px,6vh,64px)}
+  .lock{position:absolute;right:0;top:2%;width:min(48vw,540px);height:auto;z-index:0}
+  .lock g{mix-blend-mode:multiply}
+  h1{font-size:clamp(56px,10vw,128px)!important;position:relative;z-index:1;font-family:'Noto Serif SC',serif;font-weight:900;font-size:clamp(96px,19vw,240px);line-height:.92;letter-spacing:-.04em;mix-blend-mode:multiply}
+  .sub{position:relative;z-index:1;margin-top:28px;max-width:340px;font-size:17px}
+
+  .index{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,2vw,28px);border-top:2px solid var(--blue);padding:22px 0 72px;position:relative;z-index:1;background:var(--paper)}
+  .index a{text-decoration:none;display:block}
+  .index a:hover h2{color:var(--pink)}
+  .index .n{font-size:13px;font-weight:700;color:var(--pink)}
+  .index h2{font-size:19px;margin:4px 0 6px}
+  .index p{font-size:13px}
+
+  section.block{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:'anim head' 'anim body';grid-template-rows:auto 1fr;column-gap:clamp(24px,5vw,80px);border-top:2px solid var(--blue);padding:40px 0 88px}
+  section.block.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:'head anim' 'body anim'}
+  .block .head{grid-area:head}.block .body{grid-area:body;padding-top:20px}.block .media{grid-area:anim;align-self:start}
+  .block .n{font-size:13px;font-weight:700;color:var(--pink)}
+  .block h3{font-family:'Noto Serif SC',serif;font-weight:900;font-size:clamp(40px,5vw,60px);line-height:1.05;margin:8px 0 18px}
+
+  .block h3 a{text-decoration:none;display:inline-block;position:relative}
+  .block h3 a .go{display:block;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.12em;color:var(--pink);margin-top:8px}
+  .block h3 a:hover{color:var(--pink)}
+  .peek{position:absolute;left:0;top:calc(100% + 10px);width:min(340px,80vw);background:var(--paper);border:2px solid var(--blue);padding:14px 16px;font-family:'Noto Sans SC',sans-serif;font-size:14px;font-weight:400;line-height:1.7;letter-spacing:0;color:var(--blue);opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s,transform .15s;z-index:5;box-shadow:6px 6px 0 var(--pink)}
+  @media (hover:hover){.block h3 a:hover .peek,.block h3 a:focus-visible .peek{opacity:1;visibility:visible;transform:none}}
+  .block .lead{font-size:17px;font-weight:700}
+  .anim{width:100%;max-width:400px;margin:0 auto;background:#15131c;border:2px solid var(--blue);box-shadow:8px 8px 0 var(--pink);overflow:hidden}
+  .block.flip .anim{box-shadow:-8px 8px 0 var(--pink)}
+  .anim iframe{display:block;width:100%;height:100%;border:0}
+  .block h4{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.12em;color:var(--pink);margin:28px 0 8px}
+  .block h4:first-child{margin-top:0}
+  .block p{font-size:16px;max-width:620px}
+  .block .body p+p{margin-top:12px}
+  .block ul{padding-left:1.2em;font-size:16px;max-width:620px}
+  .block li+li{margin-top:6px}
+
+  .end{border-top:2px solid var(--blue);padding:48px 0 96px}
+  .end h3{font-family:'Noto Serif SC',serif;font-weight:900;font-size:clamp(40px,6vw,72px);line-height:1.1}
+  .end ol{list-style:none;margin-top:32px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+  .end li{font-size:18px;font-weight:700}
+  .end li span{display:block;font-family:'Space Mono',monospace;font-size:13px;color:var(--pink)}
+
+  .end li b{display:block;font-size:19px;line-height:1.4}
+  .end li small{display:block;margin-top:8px;font-size:14px;font-weight:400;line-height:1.6;color:#0A5C99}
+  footer{display:flex;justify-content:space-between;border-top:2px solid var(--blue);padding:20px 0 36px;font-size:11px}
+
+  @media (max-width:900px){
+    .index{grid-template-columns:repeat(2,minmax(0,1fr))}
+    section.block,section.block.flip{grid-template-columns:minmax(0,1fr);grid-template-areas:'head' 'anim' 'body'}
+    .block .media{margin:8px 0 28px}
+    .end ol{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (max-width:720px){
+    .hero{min-height:0;padding-bottom:44px}
+    .lock{position:relative;right:auto;top:auto;width:78%;margin:8px 0 44px auto}
+    header nav{display:none}
+    header span{white-space:nowrap}
+  }
+
+  /* 排版细调 */
+  body{line-height:1.65}
+  html:lang(en) body{font-family:'Inter','Noto Sans SC',sans-serif;line-height:1.55;letter-spacing:-.005em}
+  .block .lead{line-height:1.45;margin-top:4px}
+  html:lang(en) .block .lead{line-height:1.35;letter-spacing:-.01em}
+  .block h3{margin:6px 0 14px}
+  .block h3 a .go{font-family:'Noto Sans SC',sans-serif;font-weight:700;font-size:13px;letter-spacing:.02em;margin-top:10px}
+  html:lang(en) .block h3 a .go{font-family:'Inter',sans-serif}
+  .block h4{font-family:'Noto Sans SC',sans-serif;font-weight:700;font-size:13px;letter-spacing:.04em;margin:26px 0 6px}
+  html:lang(en) .block h4{font-family:'Inter',sans-serif;text-transform:uppercase;font-size:12px;letter-spacing:.08em}
+  .block ul{padding-left:1.1em}
+  .block li+li{margin-top:8px}
+  .block li::marker{color:var(--pink)}
+  .block p,.block ul{color:#0A5C99}
+  .index h2{line-height:1.3}
+  @media (max-width:720px){
+    .index{gap:18px;padding:20px 0 40px}
+    section.block{padding:28px 0 56px}
+    .block .media{margin:4px 0 20px}
+    .block h3{font-size:44px}
+    .block .lead{font-size:16px}
+    .block p,.block ul{font-size:15.5px}
+  }
+</style>
+</head>
+<body>
+
+<svg class="grain" width="100%" height="100%" aria-hidden="true">
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.3  0 0 0 0 0.28  0 0 0 0 0.25  0 0 0 0.55 0"/></filter>
+  <rect width="100%" height="100%" filter="url(#grain)"/>
+</svg>
+
+<div class="wrap">
+  <header class="mono">
+    <span>CYBER SECURITY</span>
+    <nav>
+      <a href="#s1">01</a>
+      <a href="#s2">02</a>
+      <a href="#s3">03</a>
+      <a href="#s4">04</a>
+      <a href="#s5">05</a>
+    </nav>
+    <span class="lang"><a href="../" hreflang="zh">中文</a> / <a href="../it/" hreflang="it">IT</a> / <b>EN</b></span>
+  </header>
+
+  <div class="hero">
+    <svg class="lock" viewBox="200 200 500 720" aria-hidden="true">
+      <g fill="none">
+        <path d="M300 520 V380 a150 150 0 0 1 300 0 V520" style="stroke:var(--pink)" stroke-width="58"/>
+        <rect x="230" y="500" width="440" height="380" rx="18" style="fill:var(--pink)"/>
+      </g>
+      <g opacity="0.9" fill="none">
+        <path d="M312 532 V392 a150 150 0 0 1 300 0 V532" style="stroke:var(--blue)" stroke-width="6"/>
+        <rect x="242" y="512" width="440" height="380" rx="18" style="stroke:var(--blue)" stroke-width="6"/>
+      </g>
+      <circle cx="450" cy="660" r="34" style="fill:var(--paper)"/>
+      <rect x="436" y="680" width="28" height="80" style="fill:var(--paper)"/>
+      <circle cx="458" cy="668" r="34" fill="none" style="stroke:var(--blue)" stroke-width="5"/>
+    </svg>
+    <h1>Cyber<br>security</h1>
+    <p class="sub">Your money, fingerprints, voice, browsing history and face can all be stolen. Here are five ways it is already happening.</p>
+  </div>
+
+  <ol class="index">
+    <li><a href="#s1"><div class="n mono">01</div><h2>Fake fine</h2><p>The fake-official version that really wants your money</p></a></li>
+    <li><a href="#s2"><div class="n mono">02</div><h2>Stolen fingerprints</h2><p>They don't know you, but someone can damn well get it anyway: there's always someone around you who'll expose your friends or accounts for money</p></a></li>
+    <li><a href="#s3"><div class="n mono">03</div><h2>Stolen voice</h2><p>You get an AI call from an unofficial agency or a real call from a shady one, but the voice-stealing version</p></a></li>
+    <li><a href="#s4"><div class="n mono">04</div><h2>Watched online</h2><p>The hahahaha zero-privacy version</p></a></li>
+    <li><a href="#s5"><div class="n mono">05</div><h2>Deepfake</h2><p>Everyone knows AI images, but this is the extended version</p></a></li>
+  </ol>
+
+  <section class="block" id="s1">
+    <div class="head">
+      <div class="n mono">01 · PHISHING</div>
+      <h3><a href="yuanli/phishing.html">Fake fine<span class="go">How it works →</span><span class="peek">The scammer builds a believable situation and waits for you to type in your card details yourself. This is called phishing.</span></a></h3>
+      <p class="lead">“Avviso: risulta una multa non pagata. Paga entro 24 ore per evitare la maggiorazione.”<br>(Notice: you have an unpaid fine. Pay within 24 hours to avoid a surcharge.)</p>
+    </div>
+    <div class="media"><div class="anim" style="aspect-ratio:380/866"><iframe src="../anim/fake-fine.html" title="Animation: fake fine" loading="lazy" scrolling="no"></iframe></div></div>
+    <div class="body">
+      <h4>How it happens</h4>
+      <p>A text or email pretends to be from PagoPA, the Polizia Locale or the traffic police and says you have an unpaid traffic fine, with a link. It opens a page almost identical to the official one, which first asks for your plate number and codice fiscale (tax code), then your card details. In Milan and Rome there have also been fake texts from ATM and Atac about ticket payments that supposedly failed.</p>
+      <h4>How to protect yourself</h4>
+      <ul><li>Real fines in Italy arrive by registered letter, PEC or through the SEND platform, which also shows up in the IO app.</li><li>Don't open links in texts: check for yourself in the IO app or on your Comune's website.</li><li>Forward suspicious texts to CERT-AGID: malware@cert-agid.gov.it.</li></ul>
+    </div>
+  </section>
+
+  <section class="block flip" id="s2">
+    <div class="head">
+      <div class="n mono">02 · BIOMETRICS</div>
+      <h3><a href="yuanli/fingerprint.html">Stolen fingerprints<span class="go">How it works →</span><span class="peek">A sensor only compares a few points on the ridges: a sharp enough photo is all it takes to make a fake fingerprint.</span></a></h3>
+      <p class="lead">You can change a leaked password. A leaked fingerprint can never be changed.</p>
+    </div>
+    <div class="media"><div class="anim" style="aspect-ratio:380/460"><iframe src="../anim/fingerprint-theft.html" title="Animation: stolen fingerprints" loading="lazy" scrolling="no"></iframe></div></div>
+    <div class="body">
+      <h4>How it happens</h4>
+      <p>Close-up high-resolution photos, peace-sign selfies, hacked databases, fingerprint locks of unknown origin: your fingerprints can leak out through any of them. Researchers have already shown that a fingerprint can be rebuilt from a photo.</p>
+      <h4>How to protect yourself</h4>
+      <ul><li>In photos, don't point your fingertips at the camera; blur your fingers before posting.</li><li>Don't rely on fingerprints alone for important accounts: add a password.</li><li>Don't register your fingerprint on devices you don't know.</li></ul>
+    </div>
+  </section>
+
+  <section class="block" id="s3">
+    <div class="head">
+      <div class="n mono">03 · VOICE CLONE</div>
+      <h3><a href="yuanli/voice.html">Stolen voice<span class="go">How it works →</span><span class="peek">AI already knows how humans speak: a few seconds of your voice just tell it whose voice to use.</span></a></h3>
+      <p class="lead">“Mum, I've had an accident, send me money now.” The voice is mine, but the one talking isn't me.</p>
+    </div>
+    <div class="media"><div class="anim" style="aspect-ratio:380/640"><iframe src="../anim/voice-scam.html" title="Animation: stolen voice" loading="lazy" scrolling="no"></iframe></div></div>
+    <div class="body">
+      <h4>How it happens</h4>
+      <p>Scammers record your voice from public videos, voice messages or nuisance calls, clone it with AI, then call your family saying you're in trouble and need money right away.</p>
+      <h4>How to protect yourself</h4>
+      <ul><li>Agree on a code word with your family that only you know.</li><li>If someone calls asking for money in a hurry, hang up and call the person back yourself.</li><li>Avoid posting long, clear recordings of your voice.</li></ul>
+    </div>
+  </section>
+
+  <section class="block flip" id="s4">
+    <div class="head">
+      <div class="n mono">04 · TRACKING</div>
+      <h3><a href="yuanli/tracking.html">Watched online<span class="go">How it works →</span><span class="peek">The same advertising code sits on thousands of sites and pieces everything you look at into one profile.</span></a></h3>
+      <p class="lead">Check the address and cookies of unfamiliar or newly launched websites.</p>
+    </div>
+    <div class="media"><div class="anim" style="aspect-ratio:1/1"><iframe src="../anim/spider-eye.html" title="Animation: watched online" loading="lazy" scrolling="no"></iframe></div></div>
+    <div class="body">
+      <h4>How it happens</h4>
+      <p>Clicking “Accept all cookies” means agreeing to be tracked. Many pages also hide invisible code that sends what you do to advertising companies; free apps ask for permissions they don't need, like a flashlight app that wants your location and contacts.</p>
+      <h4>How to protect yourself</h4>
+      <ul><li>In the cookie banner, choose “Necessary only” or “Reject”.</li><li>Turn off location, microphone and contacts access for apps that don't need it.</li><li>Use a browser with tracking protection, and don't log in to important accounts on public Wi-Fi.</li></ul>
+    </div>
+  </section>
+
+  <section class="block" id="s5">
+    <div class="head">
+      <div class="n mono">05 · DEEPFAKE</div>
+      <h3><a href="yuanli/deepfake.html">Deepfake<span class="go">How it works →</span><span class="peek">An AI trained on lots of photos learns a face and puts it on the scammer's face in real time, with a cloned voice.</span></a></h3>
+      <p class="lead">Feed your photos to an AI video generator and you get a video starring you, with 40% to 80% resemblance.</p>
+    </div>
+    <div class="media"><div class="anim" style="aspect-ratio:380/420"><iframe src="../anim/ai-faceswap-chick.html" title="Animation: deepfake" loading="lazy" scrolling="no"></iframe></div></div>
+    <div class="body">
+      <h4>How it happens</h4>
+      <p>Some people feed huge batches of photos to AI image and video generators to train them, and make videos of fake people to scam others or for other bad purposes: that way your face ends up in the database too. From then on, anyone generating a video can get your face just by typing features like yours into the prompt. In 2026 in China, the AI micro-drama “Taohua Zan” was found using the faces of ordinary bloggers: model Qihai noticed that one character's features and the position of her moles were almost identical to a photo of hers from 2024. There is also the harder-to-spot “face blending”: the AI takes features and face shapes from many people and mixes them, so a prompt like “oval-faced woman with freckles” may produce a specific blogger's face, yet it's hard to prove whose it is. These videos can also end up with scammers, who use them to fool the less alert people around you: the elderly, children, ordinary people who can't tell what's fake.</p><p>Then there's real-time face swapping: the scammer uses AI to swap their own face for someone you know, adds a cloned voice and video-calls you asking for a transfer. In 2024 an employee at Arup's Hong Kong office transferred about HK$200 million after a video conference in which every other participant was an AI fake.</p>
+      <h4>How to protect yourself</h4>
+      <ul><li>If money comes up on a video call, check with the person through another channel.</li><li>You can ask them to turn their head or wave a hand in front of their face, but no glitches doesn't mean it's real.</li><li>Post fewer high-resolution photos and videos of your face.</li></ul>
+    </div>
+  </section>
+
+  <div class="end" id="end">
+    <h3>Remember three things</h3>
+    <ol>
+      <li><span>01</span><b>If something is unfamiliar, look it up online first</b><small>For example AI face swapping and voiceprint extraction. You think it's the same technology as a year ago, but AI may have upgraded it a lot.</small></li>
+      <li><span>02</span><b>Urgent money or something free? Don't get carried away</b><small>Don't go for the bargain: ask until it's clear before you do anything.</small></li>
+      <li><span>03</span><b>Don't post photos with your personal information online</b><small>Photos on platforms like Instagram and Facebook can already be found and recognised by AI, and become material to train it. Since 2025 Meta has used public posts from European users to train its AI models unless they opt out.</small></li>
+    </ol>
+  </div>
+
+  <footer class="mono">
+    <span>CYBER SECURITY</span>
+    <span>2026</span>
+  </footer>
+</div>
+
+</body>
+</html>
