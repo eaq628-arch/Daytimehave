@@ -66,5 +66,7 @@ body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:c
 <g class="m" style="animation-delay:1.3s"><rect x="-20" y="-11" width="40" height="22" rx="3" fill="#7fc97f"/><text y="5" text-anchor="middle" font-size="14" fill="#1f5c31">€</text></g>
 <g class="hand" stroke="#8a6bb8" stroke-width="10" stroke-linecap="round" fill="none"><path d="M368 378H345M345 378L322 357M345 378L315 377M345 378L325 398"/></g>
 </svg>
+<style>@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<script>if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('svg').forEach(function(s){if(s.pauseAnimations)s.pauseAnimations()})</script>
 </body>
 </html>

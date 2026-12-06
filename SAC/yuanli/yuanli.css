@@ -29,3 +29,5 @@ h2{font-family:'Noto Sans SC',sans-serif;font-weight:700;letter-spacing:.04em}
 html:lang(it) h2,html:lang(en) h2{font-family:'Inter',sans-serif;text-transform:uppercase;font-size:12px;letter-spacing:.08em}
 .item p{color:#0A5C99}
 @media (max-width:720px){.item p{font-size:15.5px}.gist{font-size:18px}}
+::selection{background:var(--pink);color:#fff}
+a:focus-visible{outline:2px solid var(--pink);outline-offset:3px}

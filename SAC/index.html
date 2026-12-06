@@ -4,6 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>网络安全 · 你身上有什么能被偷</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#F3EEE3">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="daytimehave">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:url" content="https://daytimehave.com/">
+<meta property="og:title" content="网络安全 · 你身上有什么能被偷">
+<meta property="og:description" content="罚单骗局、指纹、声纹、网页监视、AI换脸：五种被偷走信息的方式">
+<meta property="og:image" content="https://daytimehave.com/og-zh.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="zh" href="https://daytimehave.com/">
+<link rel="alternate" hreflang="it" href="https://daytimehave.com/it/">
+<link rel="alternate" hreflang="en" href="https://daytimehave.com/en/">
 <meta name="description" content="罚单骗局、指纹、声纹、网页监视、AI换脸：五种被偷走信息的方式">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -109,6 +125,16 @@
     .block .lead{font-size:16px}
     .block p,.block ul{font-size:15.5px}
   }
+
+  /* 细节 */
+  html{scroll-behavior:smooth}
+  section.block,.end{scroll-margin-top:16px}
+  ::selection{background:var(--pink);color:#fff}
+  a:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+  .totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:44px;height:44px;display:grid;place-items:center;background:var(--paper);border:2px solid var(--blue);box-shadow:4px 4px 0 var(--pink);color:var(--blue);text-decoration:none;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s;z-index:20}
+  .totop.show{opacity:1;visibility:visible;transform:none}
+  .totop:hover{color:var(--pink)}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.totop,.peek{transition:none}}
 </style>
 </head>
 <body>
@@ -118,7 +144,7 @@
   <rect width="100%" height="100%" filter="url(#grain)"/>
 </svg>
 
-<div class="wrap">
+<div class="wrap" id="top">
   <header class="mono">
     <span>CYBER SECURITY</span>
     <nav>
@@ -247,5 +273,9 @@
   </footer>
 </div>
 
+<a class="totop" href="#top" aria-label="回到顶部"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 15V3M3.5 8.5 9 3l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg></a>
+<script>
+(function(){var b=document.querySelector('.totop');function u(){b.classList.toggle('show',scrollY>innerHeight*0.9)}addEventListener('scroll',u,{passive:true});u();})();
+</script>
 </body>
 </html>
