@@ -136,6 +136,7 @@
   .totop:hover{color:var(--pink)}
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.totop,.peek{transition:none}}
 </style>
+<link rel="stylesheet" href="../fp.css">
 </head>
 <body>
 
@@ -241,6 +242,17 @@
       <h4>Come difendersi</h4>
       <ul><li>Nel banner dei cookie scegli «Solo necessari» o «Rifiuta».</li><li>Togli i permessi di posizione, microfono e rubrica alle app che non ne hanno bisogno.</li><li>Usa un browser con protezione anti-tracciamento e non accedere ad account importanti su Wi-Fi pubblici.</li></ul>
     </div>
+    <div class="fp" id="fp">
+      <div class="fp-tag"><i></i>DEMO DAL VIVO</div>
+      <h4 class="fp-t">Questa pagina ti riconosce già</h4>
+      <p>Senza login e senza aver accettato i cookie, il codice della pagina riesce a leggere da solo tutto questo.</p>
+      <button type="button" class="fp-go">Guarda cosa sa di te</button>
+      <div class="fp-out" hidden aria-live="polite">
+        <dl></dl>
+        <div class="fp-id"><span>L'impronta del tuo browser</span><b></b></div>
+        <p class="fp-note">Tutto questo è stato letto adesso dal tuo dispositivo, senza chiederti niente. Qui il calcolo avviene solo sul tuo dispositivo e non viene inviato nulla; ma il codice di tracciamento delle aziende pubblicitarie legge le stesse cose e, messe insieme, corrispondono quasi solo a te: ti riconosce anche se cancelli i cookie.</p>
+      </div>
+    </div>
   </section>
 
   <section class="block" id="s5">
@@ -277,5 +289,6 @@
 <script>
 (function(){var b=document.querySelector('.totop');function u(){b.classList.toggle('show',scrollY>innerHeight*0.9)}addEventListener('scroll',u,{passive:true});u();})();
 </script>
+<script src="../fp.js" defer></script>
 </body>
 </html>

@@ -136,6 +136,7 @@
   .totop:hover{color:var(--pink)}
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.totop,.peek{transition:none}}
 </style>
+<link rel="stylesheet" href="../fp.css">
 </head>
 <body>
 
@@ -241,6 +242,17 @@
       <h4>How to protect yourself</h4>
       <ul><li>In the cookie banner, choose “Necessary only” or “Reject”.</li><li>Turn off location, microphone and contacts access for apps that don't need it.</li><li>Use a browser with tracking protection, and don't log in to important accounts on public Wi-Fi.</li></ul>
     </div>
+    <div class="fp" id="fp">
+      <div class="fp-tag"><i></i>LIVE DEMO</div>
+      <h4 class="fp-t">This page already knows you</h4>
+      <p>No login, no “Accept cookies”: the code on this page can read all of this on its own.</p>
+      <button type="button" class="fp-go">See what it knows</button>
+      <div class="fp-out" hidden aria-live="polite">
+        <dl></dl>
+        <div class="fp-id"><span>Your browser fingerprint</span><b></b></div>
+        <p class="fp-note">All of this was just read from your device, without asking you. Here it's calculated only on your device and nothing is sent anywhere; but ad companies' tracking code reads the same things, and together they point to almost nobody but you, even after you delete your cookies.</p>
+      </div>
+    </div>
   </section>
 
   <section class="block" id="s5">
@@ -277,5 +289,6 @@
 <script>
 (function(){var b=document.querySelector('.totop');function u(){b.classList.toggle('show',scrollY>innerHeight*0.9)}addEventListener('scroll',u,{passive:true});u();})();
 </script>
+<script src="../fp.js" defer></script>
 </body>
 </html>

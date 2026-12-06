@@ -136,6 +136,7 @@
   .totop:hover{color:var(--pink)}
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.totop,.peek{transition:none}}
 </style>
+<link rel="stylesheet" href="fp.css">
 </head>
 <body>
 
@@ -241,6 +242,17 @@
       <h4>怎么防</h4>
       <ul><li>Cookie 弹窗选「只接受必要的」或「拒绝」。</li><li>关掉 App 用不到的定位、麦克风、通讯录权限。</li><li>用带防追踪功能的浏览器，公共 Wi-Fi 下不登录重要账户。</li></ul>
     </div>
+    <div class="fp" id="fp">
+      <div class="fp-tag"><i></i>LIVE · 现场演示</div>
+      <h4 class="fp-t">这个网页现在就认得出你</h4>
+      <p>不用登录，也没点「接受 Cookie」，网页里的代码自己就能读到下面这些。</p>
+      <button type="button" class="fp-go">看看它知道什么</button>
+      <div class="fp-out" hidden aria-live="polite">
+        <dl></dl>
+        <div class="fp-id"><span>你的浏览器指纹</span><b></b></div>
+        <p class="fp-note">以上都是刚才从你的设备上读到的，没有弹窗问过你。这里只在你自己的设备上计算，什么都不上传；但广告公司的追踪代码能读到一样的东西，拼在一起几乎只对应你一个人，删了 Cookie 也照样认得出。</p>
+      </div>
+    </div>
   </section>
 
   <section class="block" id="s5">
@@ -277,5 +289,6 @@
 <script>
 (function(){var b=document.querySelector('.totop');function u(){b.classList.toggle('show',scrollY>innerHeight*0.9)}addEventListener('scroll',u,{passive:true});u();})();
 </script>
+<script src="fp.js" defer></script>
 </body>
 </html>
