@@ -76,12 +76,12 @@
       else if (t < 2650) { p = (t - 2400) / 250; set(0, Math.cos(.35 * Math.sin(p * Math.PI)), 1); }
       else if (t < 2800) set(0, 1, 1);
       else if (t < 3350) { p = out((t - 2800) / 550); set(220 * p, 1, 1 - p); }
-      else { set(0, 1, 0); busy = false; armThief(); return; }
+      else { set(0, 1, 0); busy = false; return; }
       requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
   }
-  // 在开头停留超过 10 秒：钥匙又插回锁孔，鸡块从锁下面跳出来叼走钥匙，带着页面往下滑
+  // 在开头停留超过 4 秒：钥匙又插回锁孔，鸡块从锁下面跳出来叼走钥匙，带着页面往下滑
   var thief = document.createElementNS(NS, 'g');
   thief.setAttribute('class', 'thief');
   thief.setAttribute('opacity', '0');
@@ -89,14 +89,11 @@
   art.removeAttribute('transform');
   thief.appendChild(art);
   keyWrap.appendChild(thief);
-  var armed = false, stolen = false, idle;
-  function armThief() {
-    if (armed || stolen || still) return;
-    armed = true;
-    idle = setTimeout(steal, 10000);
-  }
+  // 从打开页面算起 4 秒（钥匙还没锁完就等锁完）还停在开头就偷；中途往下滑过就取消
+  var stolen = still, idle = null;
+  if (!still) idle = setTimeout(function tryNow() { if (busy) { idle = setTimeout(tryNow, 300); return; } steal(); }, 4000);
   addEventListener('scroll', function () {
-    if (armed && !stolen && scrollY > innerHeight * 0.3) { clearTimeout(idle); armed = false; stolen = true; }
+    if (!stolen && scrollY > innerHeight * 0.3) { clearTimeout(idle); stolen = true; }
   }, { passive: true });
   function steal() {
     if (stolen || busy || scrollY > innerHeight * 0.3) return;
