@@ -13,4 +13,4 @@
 .chick-say.show{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.hero .lock .sh,.hero .lock .chick,.chick-say{transition:none}.hero .lock.shake,.hero .lock.open .eyes{animation:none}}
 .hero.egg{overflow:visible;clip-path:inset(-120px -50vw 0 -50vw)}
-.hero .lock .keywrap,.hero .lock .key,.hero .lock .key g,.hero .lock .chick,.hero .lock .chick g{mix-blend-mode:normal}
+.hero .lock .thief,.hero .lock .thief g,.hero .lock .keywrap,.hero .lock .key,.hero .lock .key g,.hero .lock .chick,.hero .lock .chick g{mix-blend-mode:normal}

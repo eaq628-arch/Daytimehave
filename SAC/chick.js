@@ -76,7 +76,50 @@
       else if (t < 2650) { p = (t - 2400) / 250; set(0, Math.cos(.35 * Math.sin(p * Math.PI)), 1); }
       else if (t < 2800) set(0, 1, 1);
       else if (t < 3350) { p = out((t - 2800) / 550); set(220 * p, 1, 1 - p); }
-      else { set(0, 1, 0); busy = false; return; }
+      else { set(0, 1, 0); busy = false; armThief(); return; }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  // 在开头停留超过 10 秒：钥匙又插回锁孔，鸡块从锁下面跳出来叼走钥匙，带着页面往下滑
+  var thief = document.createElementNS(NS, 'g');
+  thief.setAttribute('class', 'thief');
+  thief.setAttribute('opacity', '0');
+  var art = lock.querySelector('.chick > g').cloneNode(true);
+  art.removeAttribute('transform');
+  thief.appendChild(art);
+  keyWrap.appendChild(thief);
+  var armed = false, stolen = false, idle;
+  function armThief() {
+    if (armed || stolen || still) return;
+    armed = true;
+    idle = setTimeout(steal, 10000);
+  }
+  addEventListener('scroll', function () {
+    if (armed && !stolen && scrollY > innerHeight * 0.3) { clearTimeout(idle); armed = false; stolen = true; }
+  }, { passive: true });
+  function steal() {
+    if (stolen || busy || scrollY > innerHeight * 0.3) return;
+    stolen = true; busy = true;
+    if (open) hide();
+    hero.classList.add('egg');
+    var t0 = null, scrolled = false;
+    function k(x, y, op) { key.setAttribute('transform', 'translate(' + x + ' ' + y + ')'); key.setAttribute('opacity', op); }
+    function c(x, y, sx, sy, rot, op) { thief.setAttribute('transform', 'translate(' + x + ' ' + y + ') rotate(' + rot + ') scale(' + sx + ' ' + sy + ')'); thief.setAttribute('opacity', op); }
+    // 0–600 钥匙滑回锁孔；600–1150 鸡块从右下跳到钥匙柄上；1150–1350 咬住；1350–1650 叼着往外拔；1650–2700 带着钥匙往下溜，页面跟着下滑
+    function frame(now) {
+      if (t0 === null) t0 = now;
+      var t = now - t0, p;
+      if (t < 600) { p = out(t / 600); k(240 * (1 - p), 0, Math.min(1, t / 200)); c(300, 420, 1, 1, 0, 0); }
+      else if (t < 1150) { p = (t - 600) / 550; k(0, 0, 1); c(300 - 85 * p, 420 - 360 * p - 220 * Math.sin(p * Math.PI), 1, 1, -12 * Math.sin(p * Math.PI), Math.min(1, p * 4)); }
+      else if (t < 1350) { p = (t - 1150) / 200; k(0, 0, 1); c(215, 60, 1 + .12 * Math.sin(p * Math.PI), 1 - .12 * Math.sin(p * Math.PI), 0, 1); }
+      else if (t < 1650) { p = out((t - 1350) / 300); k(50 * p, 0, 1); c(215 + 50 * p, 60, 1, 1, 8 * p, 1); }
+      else if (t < 2700) {
+        p = (t - 1650) / 1050; var y = 1400 * p * p, wob = 10 * Math.sin(p * 18);
+        k(50, y, 1); c(265, 60 + y, 1, 1, 8 + wob, 1);
+        if (!scrolled && p > .25) { scrolled = true; var to = document.querySelector('.index'); if (to) to.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      }
+      else { k(0, 0, 0); c(300, 420, 1, 1, 0, 0); hero.classList.remove('egg'); busy = false; return; }
       requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
