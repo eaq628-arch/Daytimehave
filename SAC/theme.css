@@ -55,3 +55,4 @@ footer{border-top:3px solid var(--blue)}
 }
 @media print{html,html body{background:#fff!important}.index .art{display:none}.index a{display:block}.index h2{padding-left:16px}.index .n{padding-bottom:0}section.block,.end{border:0;background:none;padding:12pt 0}}
 .chick-say{border-radius:16px}
+.sub{text-wrap:balance}
