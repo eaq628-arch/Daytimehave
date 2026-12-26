@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&family=El+Messiri:wght@400;600&family=Chewy&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&family=El+Messiri:wght@400;600&display=swap');
 :root{--paper:#F3EEE3;--pink:#FF48B0;--blue:#0078BF}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--paper);color:var(--blue);font-family:'Noto Sans SC',sans-serif;line-height:1.8}
@@ -33,25 +33,24 @@ html:lang(it) h2,html:lang(en) h2{font-family:'Inter',sans-serif;text-transform:
 ::selection{background:var(--pink);color:#fff}
 a:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
 
-/* 贴纸风 */
-:root{--paper:#FFFDF4;--pink:#D92C7C;--blue:#4B3A78;--c:#FF9CC6;--head:'ZCOOL XiaoWei','El Messiri','Noto Sans SC',sans-serif}
+/* 直角细线版 */
+:root{--paper:#FFFDF4;--pink:#C2286E;--blue:#3D2F68;--c:#F4A6C3;--line:1.5px solid #3D2F68;--head:'ZCOOL XiaoWei','El Messiri','Noto Sans SC',sans-serif}
 html:lang(it),html:lang(en){--head:'El Messiri','Noto Sans SC',sans-serif}
 html{background:#A9CBF7}
 body,html:lang(it) body,html:lang(en) body{background:#A9CBF7;font-family:'Noto Sans SC',sans-serif;letter-spacing:0;line-height:1.75}
 html:lang(it) body,html:lang(en) body{font-family:var(--head)}
 .grain{display:none}
-.mono{font-family:inherit;letter-spacing:.04em}
-header{font-weight:700;font-size:13px;padding:22px 0}
-.n{font-family:Chewy,sans-serif;font-weight:400;display:inline-block;font-size:15px;line-height:1;color:var(--blue);background:var(--paper);border:2px solid var(--blue);border-radius:99px;padding:6px 12px 5px;margin-top:12px}
-h1{font-family:var(--head);font-weight:400;color:#fff;-webkit-text-stroke:10px var(--blue);paint-order:stroke fill;line-height:1.2;letter-spacing:.02em;font-size:clamp(50px,10vw,96px)}
-.gist,.item,.refs{border:3px solid var(--blue);border-radius:22px;padding:16px 20px;background:var(--paper)}
-.gist{background:var(--c);font-weight:500;font-size:18px;line-height:1.7}
-.item{margin-top:14px}
+.mono{font-family:inherit;letter-spacing:.02em}
+header{font-weight:500;font-size:13px;padding:18px 0;border-bottom:var(--line)}
+.n{font-family:'El Messiri',sans-serif;font-weight:400;font-size:14px;color:var(--blue);margin-top:28px}
+h1{font-family:var(--head);font-weight:400;color:var(--blue);line-height:1.15;letter-spacing:0;font-size:clamp(54px,10vw,96px);margin:4px 0 22px}
+.gist{background:var(--c);border:var(--line);padding:20px 22px;font-weight:500;font-size:17px;line-height:1.75}
+h2,html:lang(it) h2,html:lang(en) h2{font-family:var(--head);font-weight:400;font-size:30px;line-height:1.3;letter-spacing:0;text-transform:none;color:var(--blue);margin:40px 0 14px}
+.item,.refs{background:var(--paper);border:var(--line);padding:18px 22px 20px}
+.item{margin:0 0 -1.5px}
 .item b{font-family:var(--head);font-weight:400;font-size:22px;line-height:1.4;margin-bottom:4px}
 .item p{color:var(--blue);font-size:15.5px}
+.refs{padding:6px 22px}
 .refs li:first-child{border-top:0}.refs li:last-child{border-bottom:0}
-h2,html:lang(it) h2,html:lang(en) h2{font-family:var(--head);font-weight:400;font-size:30px;line-height:1.3;letter-spacing:.02em;text-transform:none;color:var(--blue);margin:36px 0 12px}
-nav.pn{border-top:0;margin-top:36px;padding-top:0;font-weight:700}
-nav.pn a{background:#FFD84A;border:3px solid var(--blue);border-radius:99px;padding:8px 16px}
-nav.pn a:hover{color:var(--blue);background:#fff}
-@media print{html,body{background:#fff!important}.gist,.item,.refs{border:0;padding:6pt 0;background:none}h1{color:#4B3A78;-webkit-text-stroke:0}}
+nav.pn{border-top:var(--line);margin-top:44px;font-weight:500}
+@media print{html,body{background:#fff!important}.gist,.item,.refs{border:0;padding:6pt 0;background:none}}

@@ -29,9 +29,9 @@
 
   function place() {
     var h = hero.getBoundingClientRect(), r = lock.getBoundingClientRect();
-    var sx = r.width / 508, sy = r.height / 800;
+    var sx = r.width / 508, sy = r.height / 770;
     bub.style.right = (h.right - (r.left + (430 - 196) * sx)) + 'px';
-    bub.style.bottom = (h.bottom - (r.top + (360 - 120) * sy)) + 'px';
+    bub.style.bottom = (h.bottom - (r.top + (360 - 130) * sy)) + 'px';
   }
   // 钥匙：画在锁孔中心 (450,660)，前视图里转钥匙就是绕锁孔平面旋转
   var key = document.createElementNS(NS, 'g');
