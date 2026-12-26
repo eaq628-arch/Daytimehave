@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&family=El+Messiri:wght@400;600&family=Chewy&display=swap');
 :root{--paper:#F3EEE3;--pink:#FF48B0;--blue:#0078BF}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--paper);color:var(--blue);font-family:'Noto Sans SC',sans-serif;line-height:1.8}
@@ -31,3 +32,20 @@ html:lang(it) h2,html:lang(en) h2{font-family:'Inter',sans-serif;text-transform:
 @media (max-width:720px){.item p{font-size:15.5px}.gist{font-size:18px}}
 ::selection{background:var(--pink);color:#fff}
 a:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+
+/* 贴纸风 */
+:root{--paper:#FFFDF4;--pink:#E83E8C;--blue:#4B3A78}
+html{background:#A9CBF7}
+body,html:lang(it) body,html:lang(en) body{background:#A9CBF7;font-family:'ZCOOL XiaoWei','El Messiri',sans-serif;letter-spacing:0;font-synthesis:none}
+html:lang(it) body,html:lang(en) body{font-family:'El Messiri','ZCOOL XiaoWei',sans-serif}
+.grain{display:none}
+.mono,h2,html:lang(it) h2,html:lang(en) h2{font-family:inherit}
+.n{font-family:Chewy,sans-serif}
+h1{font-family:inherit;font-weight:600;color:#fff;-webkit-text-stroke:10px #4B3A78;paint-order:stroke fill;line-height:1.15;letter-spacing:0}
+.gist,.item,.refs{background:#FFFDF4;border:3px solid #4B3A78;border-radius:22px;padding:16px 18px}
+.item{margin-top:14px}
+.item p{color:#4B3A78}
+.refs li:first-child{border-top:0}.refs li:last-child{border-bottom:0}
+h2{font-size:18px}
+nav.pn{border-top-width:3px}
+@media print{html,body{background:#fff}.gist,.item,.refs{border:0;padding:6pt 0}}

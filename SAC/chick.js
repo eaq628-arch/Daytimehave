@@ -22,7 +22,7 @@
       '<ellipse cx="-46" cy="10" rx="12" ry="7" fill="#FF48B0" opacity=".35"/><ellipse cx="46" cy="10" rx="12" ry="7" fill="#FF48B0" opacity=".35"/>' +
     '</g></g>';
   lock.insertBefore(defs, lock.firstChild);
-  lock.insertBefore(g, defs.nextSibling);
+  lock.insertBefore(g, lock.querySelector('g'));
   var bub = document.createElement('div');
   bub.className = 'chick-say'; bub.setAttribute('role', 'status'); bub.textContent = say;
   hero.appendChild(bub);

@@ -1,0 +1,57 @@
+@import url('https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&family=El+Messiri:wght@400;600&family=Chewy&display=swap');
+:root{--paper:#FFFDF4;--pink:#E83E8C;--blue:#4B3A78;--sky:#A9CBF7;--zh:'ZCOOL XiaoWei','El Messiri',sans-serif;--lat:'El Messiri','ZCOOL XiaoWei',sans-serif}
+html{background:var(--sky)}
+body,html:lang(it) body,html:lang(en) body{background:var(--sky);color:var(--blue);font-family:var(--zh);letter-spacing:0;font-synthesis:none}
+html:lang(it) body,html:lang(en) body{font-family:var(--lat)}
+.grain{display:none}
+.mono,.block h4,html:lang(it) .block h4,.block h3 a .go,html:lang(it) .block h3 a .go,.peek,.end li span,.fp-tag,.fp-id b{font-family:inherit}
+.n,.block .n,.index .n,.end li span{font-family:Chewy,sans-serif;letter-spacing:.04em}
+.block p,.block ul,.end li small{color:var(--blue)}
+.block p,.block ul{font-size:17px}
+.sub{font-size:18px;line-height:1.8}
+
+.hero .lock g{mix-blend-mode:normal}
+.hero .lock .chick ellipse{stroke:#4B3A78;stroke-width:4}
+.lock{width:min(40vw,460px);top:4%}
+h1,html:lang(it) h1,html:lang(en) h1{font-family:Chewy,var(--zh);font-weight:400;color:var(--pink);mix-blend-mode:normal;letter-spacing:.01em;line-height:1.08;-webkit-text-stroke:12px var(--blue);paint-order:stroke fill;padding:6px 0}
+h1::first-line{color:#fff}
+html:lang(zh) h1{font-family:var(--zh);font-size:clamp(72px,11vw,140px);color:#fff;width:max-content;max-width:100%;text-align:center}
+html:lang(zh) h1 br{display:none}
+html:lang(zh) h1::after{content:'cyber security';display:block;font-family:Chewy,sans-serif;font-size:.5em;color:#FF5FA8;-webkit-text-stroke:9px #fff}
+
+.index{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;border-top:0;background:none;padding:8px 0 56px}
+.index li{display:flex}
+.index a{display:grid;grid-template-columns:112px minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;width:100%;background:var(--paper);border:3px solid var(--blue);border-radius:22px;overflow:hidden;min-height:132px}
+.index .art{grid-row:1/-1;grid-column:1;display:grid;place-items:center;border-right:3px solid var(--blue);background:#FF8FC0}
+.index li:nth-child(2) .art,.index li:nth-child(4) .art{background:#9D87E8}
+.index li:nth-child(3) .art{background:#5CBCEB}
+.index li:nth-child(5) .art{background:#FFAE55}
+.index .art svg{width:100px;height:92px}
+.index .n{grid-column:2;grid-row:2;padding:12px 16px 0;font-size:20px;font-weight:400}
+.index h2{display:none}
+.index h2{display:block;grid-column:2;grid-row:2;padding:12px 16px 0 48px;font-size:23px;font-weight:600;margin:0 0 4px}
+.index p{grid-column:2;grid-row:3;padding:0 16px 14px;font-size:14px;line-height:1.65}
+.index a:hover h2{color:var(--pink)}
+
+section.block,.end{background:var(--paper);border:3px solid var(--blue);border-radius:28px;padding:32px clamp(18px,3vw,40px) 40px;margin-bottom:24px}
+.block h3,.end h3,.fp h4.fp-t,html:lang(it) .fp h4.fp-t,html:lang(en) .fp h4.fp-t{font-family:var(--zh);font-weight:600;letter-spacing:0}
+html:lang(it) .block h3,html:lang(en) .block h3,html:lang(it) .end h3,html:lang(en) .end h3{font-family:var(--lat)}
+.anim,.block.flip .anim{border:3px solid var(--blue);border-radius:22px;box-shadow:6px 6px 0 var(--blue)}
+.end{margin-bottom:40px}
+footer{border-top:3px solid var(--blue)}
+.peek{border-radius:14px}
+.totop{border-radius:50%}
+.fp,.fp-go{border-radius:18px}
+
+@media (max-width:900px){.index{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:720px){
+  .hero h1{order:1}
+  .hero .lock{order:2;width:76%;margin:36px auto 28px}
+  .hero .sub{order:3;max-width:none;text-align:center;margin-top:0;font-size:16px}
+  html:lang(zh) h1{font-size:19vw;margin:0 auto}
+  html:lang(it) h1,html:lang(en) h1{text-align:center;font-size:clamp(52px,16.5vw,96px)!important}
+  section.block{padding:24px 18px 30px}
+  .end{padding:28px 18px 32px}
+}
+@media print{html,html body{background:#fff!important}.index .art{display:none}.index a{display:block}.index h2{padding-left:16px}.index .n{padding-bottom:0}section.block,.end{border:0;background:none;padding:12pt 0}}
+.chick-say{border-radius:16px}
